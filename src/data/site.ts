@@ -7,7 +7,7 @@ export const SITE = {
   descricao:
     "Parceira de redes públicas e escolas particulares na chegada da IA. Organizamos o processo, formamos a equipe e só então escolhemos a ferramenta.",
   // Doutrina 1.7 / Pontos a ver 7: domínio, e-mail e WhatsApp ainda em aberto.
-  url: "https://nexa-int-edu.com.br",
+  url: "https://nexaie.com.br",
   contato: {
     email: "contato@nexa-int-edu.com.br" as string | null, // repassado ao Gmail via Cloudflare Email Routing
     whatsapp: "5586994903720" as string | null,

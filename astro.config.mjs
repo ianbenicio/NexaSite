@@ -1,8 +1,8 @@
 import { defineConfig } from "astro/config";
 
-// Domínio principal: nexa-int-edu.com.br (o .com redireciona para cá).
+// Domínio principal: nexaie.com.br (nexa-int-edu.com.br e nexa-int-edu.com redirecionam para cá).
 export default defineConfig({
-  site: "https://nexa-int-edu.com.br",
+  site: "https://nexaie.com.br",
   trailingSlash: "ignore",
   build: { format: "directory" },
   // Rotas antigas (antes do menu "Redes escolares" e "Conteúdos").
