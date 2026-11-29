@@ -83,16 +83,8 @@ const formatos = [
     </div>
   </section>
 
-  <section id="temas" class="secao--tight bg-claro" aria-labelledby="temas-t">
-    <div class="wrap cabeca">
-      <p class="rotulo">Workshops · 2 a 3 horas</p>
-      <h2 id="temas-t">Temas disponíveis.</h2>
-      <p class="lead">Gratuitos em eventos, associações e redes, dentro do nosso limite de dois por mês. In-company sob proposta.</p>
-    </div>
-  </section>
-
   {grupos.map((g, gi) => (
-    <section class={`secao ${gi % 2 ? "bg-branco" : "bg-claro"}`} aria-labelledby={`g-${g.id}`}>
+    <section id={gi === 0 ? "temas" : undefined} class={`secao ${gi % 2 ? "bg-branco" : "bg-claro"}`} aria-labelledby={`g-${g.id}`}>
       <div class="wrap">
         <div class="grupo__cab">
           <h2 id={`g-${g.id}`}>{g.rotulo}</h2>
@@ -162,8 +154,6 @@ const formatos = [
   .formato__status--ok { border-color: var(--nexa-noite); color: var(--nexa-noite); background: var(--nexa-menta); }
   .formato__itens { margin-top: 12px; font-size: 15px; }
   .formato .link-seta { margin-top: auto; }
-  #temas .lead { margin-top: 16px; }
-  #temas h2 { margin-top: 8px; }
 
   .regra { display: flex; gap: 20px; align-items: flex-start; max-width: 860px; }
   .regra p { font-size: 18px; }
