@@ -8,8 +8,8 @@ const ativo = (href: string) => (href === "/" ? atual === "/" : atual === href |
 <header class="topo">
   <div class="wrap topo__in">
     <a href="/" class="topo__marca" aria-label="Nexa Inteligência Educacional, página inicial">
-      <span class="so-largo"><Logo variante="principal" altura={64} /></span>
-      <span class="so-estreito"><Logo variante="principal" altura={46} /></span>
+      <span class="so-largo"><Logo variante="compacta" altura={48} /></span>
+      <span class="so-estreito"><Logo variante="compacta" altura={42} /></span>
     </a>
 
     <nav class="topo__nav" aria-label="Principal">
@@ -48,7 +48,7 @@ const ativo = (href: string) => (href === "/" ? atual === "/" : atual === href |
   .topo__in { display: flex; align-items: center; justify-content: space-between; gap: 24px; min-height: 88px; }
   .topo__marca { display: flex; }
   .so-estreito { display: none; }
-  .topo__nav { display: flex; align-items: center; gap: 32px; }
+  .topo__nav { display: flex; align-items: center; gap: 20px; }
   .topo__nav ul { display: flex; gap: 4px; list-style: none; margin: 0; padding: 0; }
   .topo__nav ul a, .menu__painel ul a {
     display: block; padding: 8px 12px; border-radius: 8px;
@@ -84,7 +84,7 @@ const ativo = (href: string) => (href === "/" ? atual === "/" : atual === href |
   .menu__painel ul a[aria-current="page"] { color: var(--nexa-violeta); }
   .menu__painel .btn { width: 100%; justify-content: center; }
 
-  @media (max-width: 1080px) {
+  @media (max-width: 1120px) {
     .topo__nav { display: none; }
     .menu { display: block; }
   }

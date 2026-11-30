@@ -29,8 +29,8 @@ export const CNE = {
 };
 
 export const NAV = [
-  { href: "/", rotulo: "Início" },
-  { href: "/redes-escolares", rotulo: "Redes escolares" },
+  { href: "/redes-escolares/rede-publica", rotulo: "Redes públicas" },
+  { href: "/redes-escolares/escolas-particulares", rotulo: "Escolas particulares" },
   { href: "/metodo", rotulo: "Método" },
   { href: "/conteudos", rotulo: "Conteúdos" },
   { href: "/sobre", rotulo: "Sobre" },
