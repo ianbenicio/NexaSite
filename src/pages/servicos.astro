@@ -10,6 +10,24 @@ import Icone from "../components/Icone.astro";
 import Fechamento from "../components/Fechamento.astro";
 import { CICLO, REFERENCIAIS } from "../data/site";
 
+// Catálogo: os mesmos programas descritos nas páginas de cada público, com link para as entregas.
+const servicos = [
+  {
+    publico: "Redes públicas", icone: "governanca" as const,
+    itens: [
+      { tag: "Nível 1 · 6 a 8 semanas", nome: "Diretriz de IA da Rede", texto: "Diretriz municipal de uso de IA adequada às diretrizes do CNE, com plano de adequação de 12 meses, responsáveis e marcos.", href: "/redes-escolares/rede-publica#nivel-1" },
+      { tag: "Nível 2 · 4 a 6 meses", nome: "Formação e Implementação Assistida", texto: "Coordenadores e professores formados nos processos priorizados, piloto supervisionado de ferramenta e relatório de impacto.", href: "/redes-escolares/rede-publica#nivel-2" },
+    ],
+  },
+  {
+    publico: "Escolas particulares", icone: "pessoas" as const,
+    itens: [
+      { tag: "Programa 1 · 4 a 6 semanas", nome: "Escola Preparada para IA", texto: "Política de IA da escola, versão para famílias e o mapa de onde a IA pode devolver tempo à equipe.", href: "/redes-escolares/escolas-particulares#programas" },
+      { tag: "Programa 2 · 10 a 16 semanas", nome: "Processo e ferramenta", texto: "Um ou dois processos redesenhados, equipe formada no processo novo e a ferramenta certa implementada, com medição em 60 a 90 dias.", href: "/redes-escolares/escolas-particulares#programas" },
+    ],
+  },
+];
+
 const regras = [
   { t: "Nada é atribuído a quem falou", d: "O que um professor diz não é atribuído a ele na devolutiva. O que aparece vira padrão do sistema, nunca acusação de pessoa." },
   { t: "Professor fala com uma pessoa só", d: "Duas pessoas da Nexa na sala inibem quem está na sala de aula, e é ali que está a informação que mais importa." },
@@ -23,11 +41,52 @@ const guskey = [
   { n: "3", t: "Condições da instituição", d: "O que mudou na organização para sustentar a prática." },
 ];
 ---
-<Base titulo="Método" descricao="O Ciclo Nexa em 8 etapas e 3 marcos: escutar, desenhar o processo, formar a equipe e só então escolher a ferramenta, medindo o que muda.">
+<Base titulo="Serviços" descricao="Programas para redes públicas e escolas particulares, workshops e o Ciclo Nexa: escutar, desenhar o processo, formar a equipe e só então escolher a ferramenta.">
   <section class="hero bg-claro">
     <div class="wrap">
+      <p class="rotulo">Serviços</p>
+      <h1>Programas com começo, fim e entrega por escrito.</h1>
+      <p class="lead">Cada programa segue a mesma ordem: escutar, desenhar o processo, formar a equipe e só então escolher a ferramenta.</p>
+    </div>
+  </section>
+
+  <section class="secao bg-branco" aria-labelledby="cat-t">
+    <div class="wrap">
+      <div class="cabeca">
+        <p class="rotulo">O que oferecemos</p>
+        <h2 id="cat-t">Dois públicos, dois programas para cada um.</h2>
+      </div>
+      <div class="cat">
+        {servicos.map((g) => (
+          <div class="cat__grupo">
+            <p class="cat__pub"><Icone nome={g.icone} />{g.publico}</p>
+            <ul>
+              {g.itens.map((i) => (
+                <li>
+                  <a href={i.href} class="cat__item">
+                    <span class="tag tag--linha">{i.tag}</span>
+                    <h3>{i.nome}</h3>
+                    <p>{i.texto}</p>
+                    <span class="link-seta">Ver entregas <Seta /></span>
+                  </a>
+                </li>
+              ))}
+            </ul>
+          </div>
+        ))}
+      </div>
+      <a href="/conteudos#temas" class="cat__ws">
+        <Icone nome="formacao" />
+        <span><strong>Workshops · 2 a 3 horas.</strong> Temas para redes, escolas e empresas do ecossistema educacional, em eventos ou in-company.</span>
+        <span class="link-seta">Ver temas <Seta /></span>
+      </a>
+    </div>
+  </section>
+
+  <section class="secao--tight bg-noite on-dark" aria-labelledby="met-t">
+    <div class="wrap">
       <p class="rotulo">Método Nexa</p>
-      <h1>Nenhuma ferramenta antes do processo que ela vai servir.</h1>
+      <h2 id="met-t" class="met__t">Nenhuma ferramenta antes do processo que ela vai servir.</h2>
       <p class="lead">O Ciclo Nexa tem 8 etapas, de 0 a 7. Cada uma termina com um artefato e um critério de passagem. Etapa sem artefato não entra no método.</p>
     </div>
   </section>
@@ -174,4 +233,17 @@ const guskey = [
   .refs li > * + * { margin-top: 4px; }
   .refs__nome { font-family: var(--font-titulo); font-weight: 600; }
   .refs__uso { font-size: 13px; font-weight: 700; letter-spacing: .1em; text-transform: uppercase; color: var(--nexa-violeta); margin-top: 12px !important; }
+  .cat { margin-top: 48px; display: grid; grid-template-columns: 1fr 1fr; gap: clamp(32px, 4vw, 56px); }
+  @media (max-width: 860px) { .cat { grid-template-columns: 1fr; } }
+  .cat__pub { display: flex; align-items: center; gap: 12px; font-size: 13px; font-weight: 700; letter-spacing: .12em; text-transform: uppercase; color: var(--nexa-violeta); padding-bottom: 16px; border-bottom: 2px solid var(--nexa-noite); }
+  .cat__pub .icone { color: var(--nexa-violeta); }
+  .cat ul { list-style: none; padding: 0; margin: 0; }
+  .cat__item { display: flex; flex-direction: column; gap: 12px; padding: 24px 0; border-bottom: 1px solid var(--nexa-linha, #ccd5e5); color: inherit; text-decoration: none; }
+  .cat__item h3 { font-size: 22px; }
+  .cat__item:hover h3 { color: var(--nexa-violeta); }
+  .cat__item .tag { align-self: flex-start; }
+  .cat__ws { margin-top: 48px; display: flex; align-items: center; gap: 20px; flex-wrap: wrap; padding: 24px; border-radius: var(--raio-sm); background: var(--nexa-menta-papel); color: inherit; text-decoration: none; }
+  .cat__ws > span:nth-child(2) { flex: 1 1 320px; }
+  .met__t { margin-top: 12px; max-width: 820px; }
+  .on-dark .lead { margin-top: 16px; max-width: 760px; }
 </style>

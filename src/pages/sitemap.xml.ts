@@ -6,7 +6,7 @@ const ROTAS = [
   "/redes-escolares/",
   "/redes-escolares/rede-publica/",
   "/redes-escolares/escolas-particulares/",
-  "/metodo/",
+  "/servicos/",
   "/conteudos/",
   "/sobre/",
   "/contato/",

@@ -10,5 +10,6 @@ export default defineConfig({
     "/redes-publicas": "/redes-escolares/rede-publica",
     "/escolas": "/redes-escolares/escolas-particulares",
     "/workshops": "/conteudos",
+    "/metodo": "/servicos",
   },
 });
