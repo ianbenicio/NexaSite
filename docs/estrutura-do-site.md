@@ -39,8 +39,8 @@ Organizações de política e formação em IA para escolas e redes (EUA) e o de
 /                      Home (triagem)
 ├── /redes-publicas    B2G · registro Dossiê
 ├── /escolas           B2B · registro Encontro
-├── /metodo            Ciclo Nexa, regra de ferramenta, medição
-├── /workshops         Temas por público → Nível 1
+├── /servicos          Quatro etapas (Começar · Organizar · Implementar · Acompanhar), regra de ferramenta, medição  (/metodo redireciona)
+├── /workshops         Temas por público → Organizar  (hoje em /conteudos)
 ├── /sobre             Quem somos, valores-regra, o que não somos, sócios
 ├── /contato           Formulário com perfil + canais [em colchetes]
 ├── /privacidade       LGPD
@@ -68,11 +68,11 @@ Preço **não** aparece (faixas B2G provisórias até pendência 7).
 Topo com a fala B2B · Matrícula 2027 / resposta às famílias · Nível 1 Escola Preparada para IA (4–6 semanas) · Nível 2 Processos Inteligentes (trilhas pedagógica e gestão, 10–16 semanas) · Ferramenta: usar → contratar → construir · Medição em 60–90 dias · Workshops 5–8 · CTA.
 **Vocabulário vetado nesta página:** diagnóstico, problema, correção, erro, déficit.
 
-### Método
-Princípio · Ciclo Nexa 0–7 com Nível 1 / Nível 2 e 3 marcos · Regras de condução públicas (confidencialidade, professor fala com uma pessoa, registro em 48h) · Ferramenta: usar → contratar → construir; vira produto em 3 clientes · Medição Guskey 1–3 + "o que não melhorou" · Vedações do CNE como requisito de projeto · Referenciais que usamos (só os liberados: Schein, Block, Investigação Apreciativa, Service Blueprint, TPACK, Darling-Hammond, Guskey).
+### Serviços (Story 1.1, 30/11/2026 · D-060 a D-070)
+Lema "Processos e pessoas antes da tecnologia" · As 4 partes (rotinas, pessoas, regras, ferramentas) · Quatro etapas com frase de situação, sem número de nível (D-070) · Começar em detalhe (leitura e conversa sem custo; devolutiva paga, abatida) · Por dentro de Organizar e Implementar (passos do antigo Ciclo, 3 marcos) · Regras de condução públicas (confidencialidade, professor fala com uma pessoa, registro em 48h) · Ferramenta: usar → contratar → construir; vira produto em 3 clientes · Medição Guskey 1–3 + "o que não melhorou" · Vedações do CNE como requisito de projeto · Referenciais que usamos (só os liberados: Schein, Block, Investigação Apreciativa, Service Blueprint, TPACK, Darling-Hammond, Guskey).
 
 ### Workshops
-Formato (2–3 h, prático, sai com ferramenta) · Para redes (temas 1–4) · Para escolas (5–8) · Para empresas do ecossistema (9) · Gratuito em evento/associação; in-company sob proposta · Todo workshop termina com convite ao Nível 1.
+Formato (2–3 h, prático, sai com ferramenta) · Para redes (temas 1–4) · Para escolas (5–8) · Para empresas do ecossistema (9) · Gratuito em evento/associação; in-company sob proposta · Todo workshop termina com convite para Organizar. Tema 10 "Antes da IA, a rotina" para redes e escolas.
 
 ### Sobre
 Quem somos · Propósito / missão / visão 2030 · Valores (tabela "na prática / o que recusamos") · O que não somos · Sócios ([foto], [cargo]).

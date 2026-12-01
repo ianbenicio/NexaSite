@@ -142,10 +142,10 @@ const medidas = [
   <section id="programas" class="secao bg-claro" aria-labelledby="n1-t">
     <div class="wrap prog">
       <div class="prog__cab">
-        <span class="tag">Programa 1 · 4 a 6 semanas</span>
+        <span class="tag">Organizar · 4 a 6 semanas</span>
         <h2 id="n1-t">Escola Preparada para IA</h2>
         <p class="lead">A escola chega à matrícula com política própria, versão para famílias e o mapa de onde a IA pode devolver tempo à equipe.</p>
-        <p class="legenda">Para diretores e mantenedores, com a coordenação pedagógica junto. Nenhuma ferramenta é implementada neste programa.</p>
+        <p class="legenda">Para diretores e mantenedores, com a coordenação pedagógica junto. Nenhuma ferramenta é implementada nesta etapa.</p>
       </div>
       <ul class="lista-seta prog__lista">{n1.map((e) => <li>{e}</li>)}</ul>
     </div>
@@ -154,10 +154,10 @@ const medidas = [
   <section class="secao bg-branco" aria-labelledby="n2-t">
     <div class="wrap prog">
       <div class="prog__cab">
-        <span class="tag">Programa 2 · 10 a 16 semanas</span>
-        <h2 id="n2-t">Processos Inteligentes</h2>
-        <p class="lead">Redesenhamos um ou dois processos escolhidos no Programa 1, formamos a equipe no processo novo e implementamos a ferramenta certa.</p>
-        <p class="legenda">Para escolas que concluíram o Programa 1.</p>
+        <span class="tag">Implementar · 10 a 16 semanas</span>
+        <h2 id="n2-t">Rotinas Ampliadas</h2>
+        <p class="lead">Redesenhamos uma ou duas rotinas escolhidas em Organizar, formamos a equipe na rotina nova e implementamos a ferramenta certa.</p>
+        <p class="legenda">Para escolas que concluíram Organizar.</p>
       </div>
       <div>
         <ul class="lista-seta prog__lista">{n2.map((e) => <li>{e}</li>)}</ul>
@@ -210,7 +210,7 @@ const medidas = [
       <div class="cabeca">
         <p class="rotulo">Workshops para escolas</p>
         <h2 id="wse-t">Para começar com a equipe.</h2>
-        <p class="lead">Duas a três horas para esclarecer dúvidas e enxergar possibilidades. Em eventos e associações, ou in-company. Todo workshop termina com o convite para o Programa 1.</p>
+        <p class="lead">Duas a três horas para esclarecer dúvidas e enxergar possibilidades. Em eventos e associações, ou in-company. Todo workshop termina com o convite para Organizar.</p>
       </div>
       <ul class="grid-2 ws-lista">
         {WORKSHOPS.escolas.map((w) => (
@@ -221,8 +221,8 @@ const medidas = [
   </section>
 
   <Fechamento
-    titulo="Uma conversa com a direção, sem custo."
-    texto="Em 40 minutos entendemos o que a escola quer para o próximo ano letivo. Se fizer sentido seguir, o escopo sai por escrito."
+    titulo="Comece por uma leitura curta, sem custo."
+    texto="Depois dela, uma conversa de 20 a 30 minutos com a direção para entender o que a escola quer para o próximo ano letivo. Se fizer sentido seguir, o escopo sai por escrito."
     href="/contato?perfil=escola"
   />
 </Base>

@@ -1,6 +1,6 @@
 ---
 /**
- * Etapa 0 do Ciclo: conversa inicial, 40 min, sem custo.
+ * Começar (D-070): leitura curta + conversa de 20–30 min, sem custo; devolutiva paga, abatida em Organizar.
  * Sem backend nem e-mail definidos (Doutrina 1.7): o formulário monta um e-mail quando SITE.contato.email existir;
  * até lá, mostra o aviso de canal em configuração. Trocar por Formspree/Netlify Forms quando houver domínio.
  */
@@ -10,13 +10,13 @@ import Icone from "../components/Icone.astro";
 import { SITE } from "../data/site";
 const { contato } = SITE;
 ---
-<Base titulo="Contato" descricao="Solicite uma conversa inicial com a Nexa: 40 minutos, sem custo, para entender o pedido da sua rede, escola ou empresa.">
+<Base titulo="Contato" descricao="Comece pela leitura curta e uma conversa inicial com a Nexa, sem custo, para entender o pedido da sua rede, escola ou empresa.">
   <section class="secao bg-claro contato">
     <div class="wrap contato__in">
       <div class="stack">
         <p class="rotulo">Solicitar conversa</p>
-        <h1>Comece por uma conversa de 40 minutos, sem custo.</h1>
-        <p class="lead">Entendemos o pedido nas suas palavras. Se fizer sentido seguir, o escopo sai por escrito. Se a resposta certa for “ainda não”, dizemos.</p>
+        <h1>Comece por uma leitura curta, sem custo.</h1>
+        <p class="lead">Depois do seu contato, enviamos a leitura. Em seguida, uma conversa de 20 a 30 minutos. Entendemos o pedido nas suas palavras. Se fizer sentido seguir, o escopo sai por escrito. Se a resposta certa for “ainda não”, dizemos.</p>
         <ul class="canais">
           <li><Icone nome="dialogo" /><div><p class="rotulo">E-mail</p><p>{contato.email ? <a href={`mailto:${contato.email}`}>{contato.email}</a> : <span class="placeholder-texto">{contato.emailRotulo}</span>}</p></div></li>
           <li><Icone nome="conexao" /><div><p class="rotulo">WhatsApp</p><p>{contato.whatsapp ? <a href={`https://wa.me/${contato.whatsapp}`}>Abrir conversa</a> : <span class="placeholder-texto">{contato.whatsappRotulo}</span>}</p></div></li>
