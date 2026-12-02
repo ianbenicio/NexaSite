@@ -67,53 +67,50 @@ export const ETAPAS_CURTAS = [
   { nome: "Escolher", texto: "A ferramenta e o acompanhamento: usar o que existe, contratar ou construir.", icone: "tecnologia" },
 ] as const;
 
-// Portfólio v2 · D-060, D-068, D-070. Quatro etapas na ordem da escada.
-// No site, nunca "Nível 0–3" (D-070): cada etapa aparece pelo nome e pela frase de situação.
-export const ETAPAS = [
-  {
-    id: "comecar", nome: "Começar", situacao: "Queremos entender por onde começar.",
-    escolas: "Em que ponto está sua escola?", redes: "Levantamento de prontidão da rede",
+// Portfólio v3 · D-071 (01/12/2026). Três produtos, os mesmos nos dois públicos: Start, Core, Update.
+// No site, nunca "Nível 0–3" (D-070) nem preço (D-025). As frases de situação da D-070 continuam.
+export const PRODUTOS = {
+  start: {
+    id: "start", nome: "Start", situacao: "Queremos entender por onde começar.",
+    oque: "Uma leitura curta, uma conversa e uma devolutiva sobre a sua escola ou a sua rede.",
     prazo: "Devolutiva em até 5 dias úteis",
-    gera: "Uma página com o que já funciona e por onde começar.",
-    chega: "Uma leitura curta e uma conversa.",
-    href: "#comecar",
+    gera: "Uma página com o que já funciona, uma rotina olhada passo a passo e por onde começar.",
   },
-  {
-    id: "organizar", nome: "Organizar", situacao: "A IA já chegou e ainda não há combinado.",
-    escolas: "Escola Preparada para IA", redes: "Diretriz de IA da Rede",
-    prazo: "4 a 6 semanas nas escolas · 6 a 8 semanas nas redes",
-    gera: "Até 3 rotinas olhadas passo a passo, o mapa de pessoas, a política ou diretriz de IA e o registro das ferramentas em uso.",
-    chega: "Depois de Começar.",
-    href: "#por-dentro",
+  core: {
+    id: "core", nome: "Core",
+    oque: "O trabalho principal, em duas fases, num só contrato.",
+    fases: [
+      {
+        id: "fase-1", nome: "Fase 1 · Organizar", situacao: "A IA já chegou e ainda não há combinado.",
+        prazo: "4 a 6 semanas nas escolas · 6 a 8 semanas nas redes",
+        gera: "Até 3 rotinas olhadas passo a passo, o mapa de pessoas, a política ou diretriz de IA nascida das rotinas e o registro das ferramentas em uso.",
+      },
+      {
+        id: "fase-2", nome: "Fase 2 · Implementar", situacao: "Temos o combinado e queremos que ele vire rotina.",
+        prazo: "10 a 16 semanas nas escolas · 4 a 6 meses nas redes",
+        gera: "Rotina redesenhada com quem executa, equipe formada na rotina nova, multiplicadores, encontro de troca entre pares, ferramenta em uso e medição.",
+      },
+    ],
+    decisao: "Ao fim da Fase 1, você recebe a política ou diretriz e o desenho da Fase 2. Decide por escrito se segue. Se parar aí, fica com o documento pronto.",
   },
-  {
-    id: "implementar", nome: "Implementar", situacao: "Temos o combinado e queremos que ele vire rotina.",
-    escolas: "Rotinas Ampliadas", redes: "Formação e Implementação Assistida",
-    prazo: "10 a 16 semanas nas escolas · 4 a 6 meses nas redes",
-    gera: "Rotina redesenhada, equipe formada na rotina nova, multiplicadores, encontro de troca entre pares e, só então, a ferramenta.",
-    chega: "Depois de Organizar, ou com diretriz própria equivalente.",
-    href: "#por-dentro",
-  },
-  {
-    id: "acompanhar", nome: "Acompanhar", situacao: "Já funciona e queremos manter.",
-    escolas: "Acompanhamento Nexa", redes: "Acompanhamento da Rede",
+  update: {
+    id: "update", nome: "Update", situacao: "Já funciona e queremos manter.",
+    oque: "Acompanhamento depois do Core.",
     prazo: "12 meses",
     gera: "Encontro mensal com os multiplicadores, relatório trimestral e revisão anual da política ou diretriz.",
-    chega: "Depois de Implementar.",
-    href: null,
   },
-] as const;
+} as const;
 
-// Método 1 (Ciclo Nexa) reagrupado por etapa (D-062, D-063). A conversa inicial virou Começar.
+// Método 1 (Ciclo Nexa) reagrupado pelas fases do Core (D-062, D-063, D-071). A conversa inicial virou o Start.
 export const PASSOS = [
-  { nome: "Escuta em camadas", texto: "Direção, coordenação e professores, cada camada em separado. Ao menos uma conversa presencial. Registro em até 48 horas.", artefato: "Ficha de registro por camada", etapa: "organizar" },
-  { nome: "Cruzamento e leitura", texto: "Trabalho interno da Nexa: cruzamos o que cada camada disse. Toda prioridade precisa de apoio em pelo menos duas camadas.", artefato: "Matriz de prioridades", etapa: "organizar", interno: true },
-  { nome: "Pessoas e ferramentas", texto: "Quem já experimenta, quem precisa de apoio e quem decide. E a lista do que já existe na instituição e de como é usado.", artefato: "Mapa de pessoas e registro das ferramentas em uso", etapa: "organizar" },
-  { nome: "Devolutiva e pactuação", texto: "Apresentamos a leitura e a instituição escolhe as prioridades, por escrito.", artefato: "Ata de prioridades", etapa: "organizar", marco: 1 },
-  { nome: "Entrega da política ou diretriz", texto: "Política de IA da escola com versão para famílias, ou diretriz da rede com plano de adequação de 12 meses.", artefato: "Documento aprovado", etapa: "organizar", marco: 2 },
-  { nome: "Redesenho da rotina", texto: "Com quem executa a rotina. Passa quando essa pessoa diz que consegue trabalhar assim na semana seguinte.", artefato: "Mapa da rotina", etapa: "implementar" },
-  { nome: "Equipar", texto: "Usar o que já existe, contratar por curadoria ou construir. Opções comparadas com critérios abertos.", artefato: "Comparativo de ferramentas", etapa: "implementar" },
-  { nome: "Formar e medir", texto: "Formação na rotina nova, com multiplicadores da própria instituição e um encontro de troca entre pares fixo na agenda. Medição entre 60 e 90 dias, com o campo “o que não melhorou”.", artefato: "Relatório de evidência", etapa: "implementar", marco: 3 },
+  { nome: "Escuta em camadas", texto: "Direção, coordenação e professores, cada camada em separado. Ao menos uma conversa presencial. Registro em até 48 horas.", artefato: "Ficha de registro por camada", fase: "fase-1" },
+  { nome: "Cruzamento e leitura", texto: "Trabalho interno da Nexa: cruzamos o que cada camada disse. Toda prioridade precisa de apoio em pelo menos duas camadas.", artefato: "Matriz de prioridades", fase: "fase-1", interno: true },
+  { nome: "Pessoas e ferramentas", texto: "Quem já experimenta, quem precisa de apoio e quem decide. E a lista do que já existe na instituição e de como é usado.", artefato: "Mapa de pessoas e registro das ferramentas em uso", fase: "fase-1" },
+  { nome: "Devolutiva e pactuação", texto: "Apresentamos a leitura e a instituição escolhe as prioridades, por escrito.", artefato: "Ata de prioridades", fase: "fase-1", marco: 1 },
+  { nome: "Entrega da política ou diretriz", texto: "Política de IA da escola com versão para famílias, ou diretriz da rede com plano de adequação de 12 meses. Junto, o desenho da Fase 2.", artefato: "Documento aprovado", fase: "fase-1", marco: 2 },
+  { nome: "Redesenho da rotina", texto: "Com quem executa a rotina. Passa quando essa pessoa diz que consegue trabalhar assim na semana seguinte.", artefato: "Mapa da rotina", fase: "fase-2" },
+  { nome: "Equipar", texto: "Usar o que já existe, contratar por curadoria ou construir. Opções comparadas com critérios abertos.", artefato: "Comparativo de ferramentas", fase: "fase-2" },
+  { nome: "Formar e medir", texto: "Formação na rotina nova, com multiplicadores da própria instituição e um encontro de troca entre pares fixo na agenda. Medição entre 60 e 90 dias, com o campo “o que não melhorou”.", artefato: "Relatório de evidência", fase: "fase-2", marco: 3 },
 ] as const;
 
 // Doutrina 1.3 · valores como regras.
@@ -135,7 +132,7 @@ export const NAO_SOMOS = [
   { titulo: "Parceira de “sim” para tudo", texto: "Apontamos o que não deve ser feito, mesmo quando isso reduz o nosso contrato." },
 ];
 
-// Portfólio v2 · Workshops. Todo workshop termina com convite para Organizar (D-052, D-069).
+// Portfólio v3 · Workshops. Todo workshop termina com convite para o Start (D-052, D-069, D-071).
 export const WORKSHOPS = {
   redes: [
     { titulo: "Antes da IA, a rotina", publico: "Direção, coordenação e equipe técnica", sub: "A ordem das quatro partes e uma rotina olhada passo a passo, em grupo." },

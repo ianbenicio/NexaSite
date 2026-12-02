@@ -103,7 +103,7 @@ const referencias = ["Saeb e Ideb", "Indicador Criança Alfabetizada", "Avaliaç
       <p class="lead">Entregamos a diretriz, o plano de adequação e a formação com relatório de evidência, com planilha aberta e prazo claro.</p>
       <div class="acoes">
         <a class="btn" href="/contato?perfil=rede">Solicitar conversa com a Nexa <Seta /></a>
-        <a class="btn btn--ghost" href="#organizar">Ver os serviços</a>
+        <a class="btn btn--ghost" href="#fase-1">Ver os serviços</a>
       </div>
       <ol class="ppf" aria-label="Ordem de trabalho">
         <li>Processo</li><li>Pessoas</li><li class="ppf__ult">Ferramenta</li>
@@ -112,7 +112,7 @@ const referencias = ["Saeb e Ideb", "Indicador Criança Alfabetizada", "Avaliaç
 
       <aside class="p12" aria-labelledby="p12-t">
         <p class="rotulo" id="p12-t">Cabe no prazo</p>
-        <p class="p12__tit">As duas etapas somam até 8 meses. O prazo de adequação é de 12.</p>
+        <p class="p12__tit">As duas fases do Core somam até 8 meses. O prazo de adequação é de 12.</p>
         <div class="p12__barra" aria-hidden="true">
           <span class="p12__seg p12__seg--n1" style="--de:0;--ate:2"></span>
           <span class="p12__seg p12__seg--n2" style="--de:2;--ate:8"></span>
@@ -121,8 +121,8 @@ const referencias = ["Saeb e Ideb", "Indicador Criança Alfabetizada", "Avaliaç
         </div>
         <div class="p12__escala" aria-hidden="true"><span>Mês 0</span><span>Mês 12</span></div>
         <dl class="p12__lista">
-          <div><dt><span class="p12__cor p12__cor--n1"></span>Organizar · Diretriz de IA da Rede</dt><dd>6 a 8 semanas</dd></div>
-          <div><dt><span class="p12__cor p12__cor--n2"></span>Implementar · Formação e Implementação</dt><dd>4 a 6 meses</dd></div>
+          <div><dt><span class="p12__cor p12__cor--n1"></span>Core · Fase 1 · Diretriz</dt><dd>6 a 8 semanas</dd></div>
+          <div><dt><span class="p12__cor p12__cor--n2"></span>Core · Fase 2 · Formação e implementação</dt><dd>4 a 6 meses</dd></div>
           <div><dt><span class="p12__cor p12__cor--marco"></span>Entrega com marco</dt><dd>diretriz e relatório</dd></div>
         </dl>
       </aside>
@@ -196,14 +196,14 @@ const referencias = ["Saeb e Ideb", "Indicador Criança Alfabetizada", "Avaliaç
   </section>
 
   <!-- Organizar (N1) -->
-  <section id="organizar" class="secao bg-claro" aria-labelledby="n1-t">
+  <section id="fase-1" class="secao bg-claro" aria-labelledby="n1-t">
     <div class="wrap">
       <div class="servico">
         <div class="servico__cab">
-          <span class="tag tag--linha">Organizar · 6 a 8 semanas</span>
-          <h2 id="n1-t">Diretriz de IA da Rede</h2>
+          <span class="tag tag--linha">Core · Fase 1 · Organizar · 6 a 8 semanas</span>
+          <h2 id="n1-t">A diretriz municipal de IA</h2>
           <p class="lead">A rede já usa IA sem regra, e agora tem prazo. Entregamos a diretriz municipal de uso de IA, adequada às diretrizes do CNE, ao Referencial do MEC, à LGPD e ao ECA Digital, com plano de adequação de 12 meses: um documento defensável diante do controle externo.</p>
-          <p class="legenda">Nenhuma ferramenta é implementada em Organizar. O mapa das rotinas indica onde ela fará sentido em Implementar.</p>
+          <p class="legenda">Nenhuma ferramenta é implementada na Fase 1. O mapa das rotinas indica onde ela fará sentido na Fase 2.</p>
         </div>
         <div>
           <p class="rotulo">Entregas</p>
@@ -211,7 +211,7 @@ const referencias = ["Saeb e Ideb", "Indicador Criança Alfabetizada", "Avaliaç
         </div>
       </div>
 
-      <div class="trilho" aria-label="Como funciona Organizar">
+      <div class="trilho" aria-label="Como funciona a Fase 1">
         <p class="rotulo">Como funciona</p>
         <ol>
           {trilho.map((p, i) => (
@@ -228,13 +228,13 @@ const referencias = ["Saeb e Ideb", "Indicador Criança Alfabetizada", "Avaliaç
   </section>
 
   <!-- Implementar (N2) -->
-  <section id="implementar" class="secao bg-branco" aria-labelledby="n2-t">
+  <section id="fase-2" class="secao bg-branco" aria-labelledby="n2-t">
     <div class="wrap servico">
       <div class="servico__cab">
-        <span class="tag tag--linha">Implementar · 4 a 6 meses</span>
-        <h2 id="n2-t">Formação e Implementação Assistida</h2>
-        <p class="lead">Transforma a diretriz em prática. Coordenadores e professores são formados nas rotinas priorizadas em Organizar, como planejamento, avaliação e letramento em IA para os alunos, com piloto supervisionado de ferramenta e relatório de impacto: a evidência de gestão responsável.</p>
-        <p class="legenda">Para redes que concluíram Organizar ou já têm diretriz própria equivalente.</p>
+        <span class="tag tag--linha">Core · Fase 2 · Implementar · 4 a 6 meses</span>
+        <h2 id="n2-t">Formação e implementação na rotina</h2>
+        <p class="lead">Transforma a diretriz em prática. Coordenadores e professores são formados nas rotinas priorizadas na Fase 1, como planejamento, avaliação e letramento em IA para os alunos, com piloto supervisionado de ferramenta e relatório de impacto: a evidência de gestão responsável.</p>
+        <p class="legenda">Começa quando a rede decide seguir, ao fim da Fase 1. Se parar ali, fica com a diretriz pronta.</p>
       </div>
       <div>
         <p class="rotulo">Entregas</p>
@@ -266,7 +266,7 @@ const referencias = ["Saeb e Ideb", "Indicador Criança Alfabetizada", "Avaliaç
       <div class="cabeca">
         <p class="rotulo">Workshops para redes</p>
         <h2 id="wsr-t">Para começar com a equipe técnica.</h2>
-        <p class="lead">Duas a três horas para esclarecer dúvidas e enxergar possibilidades. Gratuitos em eventos, associações e redes, dentro do nosso limite mensal. Todo workshop termina com o convite para Organizar.</p>
+        <p class="lead">Duas a três horas para esclarecer dúvidas e enxergar possibilidades. Gratuitos em eventos, associações e redes, dentro do nosso limite mensal. Todo workshop termina com o convite para o Start.</p>
       </div>
       <ul class="grid-2 ws-lista">
         {WORKSHOPS.redes.map((w) => (

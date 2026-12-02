@@ -13,7 +13,7 @@
 | Falar com **dois mercados sem misturar gramáticas** (D-005) | Doutrina 1.6 | Duas páginas separadas: **Redes públicas** (registro Dossiê) e **Escolas** (registro Encontro). A home só faz a triagem. |
 | Usar o **gatilho de prazo**: diretrizes aprovadas pelo CNE, 12 meses | Doutrina 5.2 | Seção "Por que agora" com os três números e fonte ao lado. |
 | Converter em **conversa inicial** (etapa 0 do Ciclo, sem custo) | Método 1 | Um só CTA em todo o site: **Agendar conversa**, com perfil (rede / escola / empresa). |
-| **Workshops como porta de entrada** (D-052) | Doutrina 5.5; Portfólio | Página de workshops por público; todo tema aponta para o Nível 1 do seu mercado. |
+| **Workshops como porta de entrada** (D-052) | Doutrina 5.5; Portfólio | Página de workshops por público; todo tema leva ao Start (D-071). |
 | Mostrar **método com artefatos**, não promessa | Método 1 e 3 | Página Método: Ciclo em 8 etapas, 3 marcos, regra usar → contratar → construir, medição Guskey 1–3 com "o que não melhorou". Só referenciais liberados no inventário de fachada. |
 | **Independência declarada** e integridade | Doutrina 1.3 | Valores como regras ("o que recusamos") na página Sobre; aviso de curadoria sem comissão nas páginas de serviço. |
 | LGPD e dados de crianças | Doutrina 4.4 | Página de Privacidade + bloco "Dados" nas páginas de serviço. |
@@ -39,8 +39,8 @@ Organizações de política e formação em IA para escolas e redes (EUA) e o de
 /                      Home (triagem)
 ├── /redes-publicas    B2G · registro Dossiê
 ├── /escolas           B2B · registro Encontro
-├── /servicos          Quatro etapas (Começar · Organizar · Implementar · Acompanhar), regra de ferramenta, medição  (/metodo redireciona)
-├── /workshops         Temas por público → Organizar  (hoje em /conteudos)
+├── /servicos          Start · Core (Fase 1 Organizar → decisão → Fase 2 Implementar) · Update (D-071), regra de ferramenta, medição  (/metodo redireciona)
+├── /workshops         Temas por público → Start  (hoje em /conteudos)
 ├── /sobre             Quem somos, valores-regra, o que não somos, sócios
 ├── /contato           Formulário com perfil + canais [em colchetes]
 ├── /privacidade       LGPD
@@ -61,18 +61,18 @@ Navegação (Guia 4.1 · "Site e redes"): **Redes públicas · Escolas · Métod
 7. **Fechamento** (faixa diagonal, registro de tela) — próximo passo nomeado.
 
 ### Redes públicas (Dossiê: claro, noite, violeta; menta só em entregas)
-Topo com a fala B2G · Prazo e vedações · Nível 1 Diretriz de IA da Rede (entregáveis, 6–8 semanas) · Nível 2 Formação e Implementação Assistida (entregáveis, 4–6 meses) · Trilho de etapas com marcos · Como contratamos (planilha aberta, parcelas por marco, sem redigir TR de processo que disputamos) · Dados e LGPD · Workshops 1–4 · CTA.
+Topo com a fala B2G · Prazo e vedações · Core · Fase 1 · A diretriz municipal de IA (entregáveis, 6–8 semanas, âncora `#fase-1`) · Core · Fase 2 · Formação e implementação na rotina (entregáveis, 4–6 meses, âncora `#fase-2`; as duas fases somam até 8 meses) · Trilho de etapas com marcos · Como contratamos (planilha aberta, parcelas por marco, sem redigir TR de processo que disputamos) · Dados e LGPD · Workshops 1–4 · CTA.
 Preço **não** aparece (faixas B2G provisórias até pendência 7).
 
 ### Escolas (Encontro: menta papel, faixas ampliadas)
-Topo com a fala B2B · Matrícula 2027 / resposta às famílias · Nível 1 Escola Preparada para IA (4–6 semanas) · Nível 2 Processos Inteligentes (trilhas pedagógica e gestão, 10–16 semanas) · Ferramenta: usar → contratar → construir · Medição em 60–90 dias · Workshops 5–8 · CTA.
+Topo com a fala B2B · Matrícula 2027 / resposta às famílias · Core · Fase 1 · A posição da escola sobre IA (4–6 semanas) · Core · Fase 2 · A rotina nova, na prática (trilhas pedagógica e gestão, 10–16 semanas; começa quando a escola decide seguir ao fim da Fase 1) · Ferramenta: usar → contratar → construir · Medição em 60–90 dias · Workshops 5–8 · CTA.
 **Vocabulário vetado nesta página:** diagnóstico, problema, correção, erro, déficit.
 
-### Serviços (Story 1.1, 30/11/2026 · D-060 a D-070)
-Lema "Processos e pessoas antes da tecnologia" · As 4 partes (rotinas, pessoas, regras, ferramentas) · Quatro etapas com frase de situação, sem número de nível (D-070) · Começar em detalhe (leitura e conversa sem custo; devolutiva paga, abatida) · Por dentro de Organizar e Implementar (passos do antigo Ciclo, 3 marcos) · Regras de condução públicas (confidencialidade, professor fala com uma pessoa, registro em 48h) · Ferramenta: usar → contratar → construir; vira produto em 3 clientes · Medição Guskey 1–3 + "o que não melhorou" · Vedações do CNE como requisito de projeto · Referenciais que usamos (só os liberados: Schein, Block, Investigação Apreciativa, Service Blueprint, TPACK, Darling-Hammond, Guskey).
+### Serviços (Story 1.1, 30/11/2026 · Story 1.3, 01/12/2026 · D-060 a D-071)
+Lema "Processos e pessoas antes da tecnologia" · As 4 partes (rotinas, pessoas, regras, ferramentas) · Três produtos, Start · Core · Update, com frase de situação e sem número de nível (D-070, D-071) · Start em detalhe (leitura de 15–20 min e conversa de 30 min sem custo; devolutiva paga para escolas, abatida no Core; sem custo para redes) · Core com as duas fases, os 3 marcos e o ponto de decisão ao fim da Fase 1 · Update (12 meses) · Regras de condução públicas (confidencialidade, professor fala com uma pessoa, registro em 48h) · Ferramenta: usar → contratar → construir; vira produto em 3 clientes · Medição Guskey 1–3 + "o que não melhorou" · Vedações do CNE como requisito de projeto · Referenciais que usamos (só os liberados: Schein, Block, Investigação Apreciativa, Service Blueprint, TPACK, Darling-Hammond, Guskey).
 
 ### Workshops
-Formato (2–3 h, prático, sai com ferramenta) · Para redes (temas 1–4) · Para escolas (5–8) · Para empresas do ecossistema (9) · Gratuito em evento/associação; in-company sob proposta · Todo workshop termina com convite para Organizar. Tema 10 "Antes da IA, a rotina" para redes e escolas.
+Formato (2–3 h, prático, sai com ferramenta) · Para redes (temas 1–4) · Para escolas (5–8) · Para empresas do ecossistema (9) · Gratuito em evento/associação; in-company sob proposta · Todo workshop termina com convite para o Start. Tema 10 "Antes da IA, a rotina" para redes e escolas.
 
 ### Sobre
 Quem somos · Propósito / missão / visão 2030 · Valores (tabela "na prática / o que recusamos") · O que não somos · Sócios ([foto], [cargo]).
@@ -102,6 +102,6 @@ Formulário: perfil (Rede pública / Escola particular / Empresa do ecossistema)
 2. Fotos reais autorizadas de formação.
 3. Confirmar status da homologação do MEC e ajustar a frase do CNE (D-009).
 4. Cargos e fotos dos sócios; validar divisão de papéis com Marina.
-5. Nomes dos serviços são provisórios (pendência 6 ampliada).
+5. ~~Nomes dos serviços são provisórios (pendência 6 ampliada).~~ Resolvido: Start, Core e Update (D-071, 01/12/2026).
 6. Backend do formulário (sugestão: Formspree/Netlify Forms) + política de privacidade revisada por advogado (pendência 12).
 7. Checklist de adequação ao CNE como material gratuito para download: decidir se vira isca de conteúdo (fase 2).

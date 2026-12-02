@@ -1,14 +1,14 @@
 ---
 /**
- * Fonte: Portfólio de Serviços v2 (30/11/2026), D-060 a D-070; Método e Processos Internos v1 (regras de condução, regra de ferramenta).
- * D-070: nenhum "Nível 0–3" no site; etapas pelo nome e pela frase de situação. Sem preço (D-025).
+ * Fonte: Portfólio de Serviços v3 (01/12/2026), D-070 e D-071; Método e Processos Internos v1 (regras de condução, regra de ferramenta).
+ * D-071: três produtos (Start, Core, Update), os mesmos nos dois públicos. D-070: sem "Nível 0–3"; frases de situação. Sem preço (D-025).
  * Só referenciais liberados no inventário de fachada (D-017). Página neutra: vocabulário vetado do B2B fica fora (D-010).
  */
 import Base from "../layouts/Base.astro";
 import Seta from "../components/Seta.astro";
 import Icone from "../components/Icone.astro";
 import Fechamento from "../components/Fechamento.astro";
-import { ETAPAS, PASSOS, REFERENCIAIS } from "../data/site";
+import { PRODUTOS, PASSOS, REFERENCIAIS } from "../data/site";
 
 const partes = [
   { t: "Rotinas", d: "Como o trabalho acontece hoje.", icone: "processos" as const },
@@ -16,10 +16,11 @@ const partes = [
   { t: "Regras", d: "O que está combinado sobre o uso de IA e de dados.", icone: "governanca" as const },
   { t: "Ferramentas", d: "O que já existe e como é usado.", icone: "tecnologia" as const },
 ];
+const { start, core, update } = PRODUTOS;
 const comecar = [
-  { t: "Leitura", d: "10 a 15 minutos de perguntas simples, respondidas antes da conversa.", custo: "Sem custo" },
-  { t: "Conversa", d: "20 a 30 minutos para ver juntos se faz sentido seguir.", custo: "Sem custo" },
-  { t: "Devolutiva", d: "Uma página, com uma rotina escolhida por você olhada passo a passo. Entregue em até 5 dias úteis e apresentada em 30 minutos.", custo: "Paga, com o valor abatido se você seguir para Organizar" },
+  { t: "Leitura", d: "15 a 20 minutos de perguntas simples, respondidas antes da conversa.", custo: "Sem custo" },
+  { t: "Conversa", d: "30 minutos com quem decide pela escola ou pela rede, para ver juntos se faz sentido seguir.", custo: "Sem custo" },
+  { t: "Devolutiva", d: "Uma página, com uma rotina escolhida por você olhada passo a passo. Entregue em até 5 dias úteis e apresentada em 30 minutos.", custo: "Escolas particulares: paga, com o valor abatido se você seguir para o Core. Redes públicas: sem custo." },
 ];
 const perguntas = [
   "O que sua escola ou rede faz bem e não abriria mão?",
@@ -27,8 +28,8 @@ const perguntas = [
   "Onde a IA já entrou, mesmo sem combinado?",
 ];
 const dentro = [
-  { id: "organizar", nome: "Organizar", resumo: "Escuta, prioridades e a política ou diretriz de IA, nascida das rotinas." },
-  { id: "implementar", nome: "Implementar", resumo: "Rotina redesenhada, equipe formada, ferramenta escolhida e medição." },
+  { id: "fase-1", nome: "Fase 1 · Organizar", resumo: "Escuta, prioridades e a política ou diretriz de IA, nascida das rotinas." },
+  { id: "fase-2", nome: "Fase 2 · Implementar", resumo: "Rotina redesenhada, equipe formada, ferramenta escolhida e medição." },
 ];
 
 const regras = [
@@ -44,7 +45,7 @@ const guskey = [
   { n: "3", t: "Condições da instituição", d: "O que mudou na organização para sustentar a prática." },
 ];
 ---
-<Base titulo="Serviços" descricao="Quatro etapas para escolas e redes: começar, organizar, implementar e acompanhar. Rotinas e pessoas primeiro, ferramenta depois.">
+<Base titulo="Serviços" descricao="Start, Core e Update: um começo leve, um trabalho em duas fases com decisão no meio e um acompanhamento de 12 meses. Rotinas e pessoas primeiro, ferramenta depois.">
   <section class="hero bg-claro">
     <div class="wrap">
       <p class="rotulo">Serviços</p>
@@ -56,7 +57,7 @@ const guskey = [
   <section class="secao bg-branco" aria-labelledby="partes-t">
     <div class="wrap">
       <div class="cabeca">
-        <p class="rotulo">Em toda etapa</p>
+        <p class="rotulo">Em todo trabalho</p>
         <h2 id="partes-t">Olhamos quatro partes, sempre nesta ordem.</h2>
       </div>
       <ol class="partes">
@@ -69,39 +70,58 @@ const guskey = [
           </li>
         ))}
       </ol>
-      <p class="partes__apoio">Em toda etapa analisamos, geramos uma entrega por escrito e medimos. O que muda de uma etapa para a outra é a profundidade.</p>
+      <p class="partes__apoio">Em todo trabalho analisamos, geramos uma entrega por escrito e medimos. O que muda do Start ao Update é a profundidade.</p>
     </div>
   </section>
 
-  <section class="secao bg-claro" aria-labelledby="etapas-t">
+  <section class="secao bg-claro" aria-labelledby="caminho-t">
     <div class="wrap">
       <div class="cabeca">
-        <p class="rotulo">Quatro etapas</p>
-        <h2 id="etapas-t">Em que momento sua escola ou sua rede está?</h2>
+        <p class="rotulo">Como trabalhamos</p>
+        <h2 id="caminho-t">Um começo, um trabalho principal e uma continuidade.</h2>
       </div>
-      <ol class="etapas">
-        {ETAPAS.map((e) => (
-          <li class="etapa">
-            <p class="etapa__sit">“{e.situacao}”</p>
-            <h3 class="etapa__nome">{e.nome}</h3>
-            <dl class="etapa__prod">
-              <div><dt>Escolas particulares</dt><dd>{e.escolas}</dd></div>
-              <div><dt>Redes públicas</dt><dd>{e.redes}</dd></div>
-            </dl>
-            <p class="etapa__gera">{e.gera}</p>
-            <p class="etapa__meta"><span>{e.prazo}</span><span>{e.chega}</span></p>
-            {e.href && <a class="link-seta" href={e.href}>{e.id === "comecar" ? "Como começar" : "Como funciona"} <Seta /></a>}
-          </li>
-        ))}
+      <ol class="caminho">
+        <li class="prod">
+          <p class="prod__nome">{start.nome}</p>
+          <p class="prod__sit">“{start.situacao}”</p>
+          <p class="prod__oque">{start.oque}</p>
+          <p class="prod__gera">{start.gera}</p>
+          <p class="prod__prazo">{start.prazo}</p>
+          <a class="link-seta" href="#start">Como começar <Seta /></a>
+        </li>
+        <li class="prod prod--core">
+          <p class="prod__nome">{core.nome}</p>
+          <p class="prod__oque">{core.oque}</p>
+          <div class="fases">
+            {core.fases.map((f) => (
+              <div class="fase">
+                <p class="fase__nome">{f.nome}</p>
+                <p class="prod__sit">“{f.situacao}”</p>
+                <p class="prod__gera">{f.gera}</p>
+                <p class="prod__prazo">{f.prazo}</p>
+              </div>
+            ))}
+          </div>
+          <p class="fases__decisao"><strong>Entre as duas fases, a decisão é sua.</strong> {core.decisao}</p>
+          <a class="link-seta" href="#core">Como funciona <Seta /></a>
+        </li>
+        <li class="prod">
+          <p class="prod__nome">{update.nome}</p>
+          <p class="prod__sit">“{update.situacao}”</p>
+          <p class="prod__oque">{update.oque}</p>
+          <p class="prod__gera">{update.gera}</p>
+          <p class="prod__prazo">{update.prazo}</p>
+          <a class="link-seta" href="#update">Saiba mais <Seta /></a>
+        </li>
       </ol>
-      <p class="etapas__fim">Cada etapa parte da anterior. Se você não sabe em que momento está, o caminho é Começar.</p>
+      <p class="caminho__fim">Se você não sabe por onde começar, comece pelo Start.</p>
     </div>
   </section>
 
-  <section id="comecar" class="secao bg-branco" aria-labelledby="comecar-t">
+  <section id="start" class="secao bg-branco" aria-labelledby="comecar-t">
     <div class="wrap">
       <div class="cabeca">
-        <p class="rotulo">Começar</p>
+        <p class="rotulo">Start</p>
         <h2 id="comecar-t">Um começo leve para você e rigoroso para nós.</h2>
         <p class="lead">Você responde uma leitura curta, conversamos e, se fizer sentido seguir, entregamos uma devolutiva sobre a sua escola ou a sua rede.</p>
       </div>
@@ -130,7 +150,7 @@ const guskey = [
             <li>Uma rotina olhada passo a passo, marcada em <strong>pode usar IA agora</strong>, <strong>organizar antes</strong> e <strong>não usar IA</strong>.</li>
             <li>Por onde começar.</li>
           </ul>
-          <p class="legenda comecar__hon">A devolutiva mostra onde começar. O como é construído junto, em Organizar.</p>
+          <p class="legenda comecar__hon">A devolutiva mostra onde começar. O como é construído junto, no Core.</p>
         </div>
       </div>
       <div class="acoes comecar__cta">
@@ -139,21 +159,29 @@ const guskey = [
     </div>
   </section>
 
-  <section id="por-dentro" class="secao bg-claro" aria-labelledby="dentro-t">
+  <section id="core" class="secao bg-claro" aria-labelledby="dentro-t">
     <div class="wrap">
       <div class="cabeca">
-        <p class="rotulo">Por dentro das etapas</p>
-        <h2 id="dentro-t">Toda etapa termina com uma entrega por escrito.</h2>
+        <p class="rotulo">Core</p>
+        <h2 id="dentro-t">Duas fases, um contrato e uma decisão no meio.</h2>
+        <p class="lead">Cada marco termina com uma entrega por escrito.</p>
       </div>
 
-      {dentro.map((et) => (
-        <div class="nivel">
+      {dentro.map((et, n) => (
+        <>
+        {n === 1 && (
+          <div class="decisao">
+            <p class="rotulo">Ponto de decisão</p>
+            <p>{core.decisao}</p>
+          </div>
+        )}
+        <div class="nivel" id={et.id}>
           <div class="nivel__cab">
             <span class="tag tag--linha">{et.nome}</span>
             <p>{et.resumo}</p>
           </div>
           <ol class="ciclo">
-            {PASSOS.filter((e) => e.etapa === et.id).map((e) => (
+            {PASSOS.filter((e) => e.fase === et.id).map((e) => (
               <li class={"marco" in e ? "tem-marco" : ""}>
                 <span class="ciclo__ico"><Icone nome="evidencias" /></span>
                 <div class="ciclo__corpo">
@@ -166,11 +194,22 @@ const guskey = [
             ))}
           </ol>
         </div>
+        </>
       ))}
     </div>
   </section>
 
-  <section class="secao bg-branco" aria-labelledby="ferr-t">
+  <section id="update" class="secao bg-branco" aria-labelledby="update-t">
+    <div class="wrap grid-2 upd">
+      <div class="cabeca">
+        <p class="rotulo">Update</p>
+        <h2 id="update-t">Depois do Core, 12 meses para manter vivo o que mudou.</h2>
+      </div>
+      <p class="lead">Um encontro por mês com os multiplicadores, um relatório a cada trimestre e a revisão anual da política ou diretriz. A mesma régua das quatro partes mostra se a rotina continua de pé.</p>
+    </div>
+  </section>
+
+  <section class="secao bg-claro" aria-labelledby="ferr-t">
     <div class="wrap grid-2 ferr">
       <div class="cabeca">
         <p class="rotulo">Regra de ferramenta</p>
@@ -227,7 +266,7 @@ const guskey = [
       </ul>
       <a href="/conteudos#temas" class="cat__ws">
         <Icone nome="formacao" />
-        <span><strong>Workshops · 2 a 3 horas.</strong> Temas para redes, escolas e empresas do ecossistema educacional. Todo workshop termina com o convite para Organizar.</span>
+        <span><strong>Workshops · 2 a 3 horas.</strong> Temas para redes, escolas e empresas do ecossistema educacional. Todo workshop termina com o convite para o Start.</span>
         <span class="link-seta">Ver temas <Seta /></span>
       </a>
     </div>
@@ -250,22 +289,28 @@ const guskey = [
   @media (max-width: 900px) { .partes { grid-template-columns: 1fr 1fr; } }
   @media (max-width: 520px) { .partes { grid-template-columns: 1fr; } }
 
-  .etapas { list-style: none; padding: 0; margin: 48px 0 0; display: grid; grid-template-columns: repeat(4, 1fr); gap: 16px; }
-  .etapa { background: var(--nexa-branco); border: 1px solid var(--nexa-linha); border-radius: var(--raio); padding: 24px; display: flex; flex-direction: column; gap: 14px; }
-  .etapa__sit { font-family: var(--font-titulo); font-weight: 600; font-size: 19px; line-height: 1.3; }
-  .etapa__nome { font-family: var(--font-texto); font-size: 13px; font-weight: 700; letter-spacing: .12em; text-transform: uppercase; color: var(--nexa-violeta); }
-  .etapa__prod { margin: 0; display: grid; gap: 8px; padding: 12px 0; border-block: 1px solid var(--nexa-linha); }
-  .etapa__prod dt { font-size: 12px; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; color: var(--nexa-muted); }
-  .etapa__prod dd { margin: 2px 0 0; font-weight: 600; }
-  .etapa__gera { color: var(--nexa-muted); }
-  .etapa__meta { display: grid; gap: 4px; font-size: 14px; margin-top: auto; }
-  .etapa__meta span:first-child { font-weight: 700; }
-  .etapa .link-seta { align-self: flex-start; }
-  .etapas__fim { margin-top: 32px; color: var(--nexa-muted); }
-  @media (max-width: 1100px) { .etapas { grid-template-columns: 1fr 1fr; } }
-  @media (max-width: 600px) { .etapas { grid-template-columns: 1fr; } }
+  .caminho { list-style: none; padding: 0; margin: 48px 0 0; display: grid; grid-template-columns: 1fr 2fr 1fr; gap: 16px; align-items: stretch; }
+  .prod { background: var(--nexa-branco); border: 1px solid var(--nexa-linha); border-radius: var(--raio); padding: 24px; display: flex; flex-direction: column; gap: 12px; }
+  .prod__nome { font-family: var(--font-titulo); font-weight: 600; font-size: 28px; line-height: 1; color: var(--nexa-violeta); }
+  .prod__sit { font-family: var(--font-titulo); font-weight: 600; font-size: 18px; line-height: 1.3; }
+  .prod__oque { font-weight: 600; }
+  .prod__gera { color: var(--nexa-muted); }
+  .prod__prazo { font-size: 14px; font-weight: 700; margin-top: auto; }
+  .prod .link-seta { align-self: flex-start; }
+  .prod--core { border: 2px solid var(--nexa-noite); }
+  .fases { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; align-items: stretch; padding-top: 12px; border-top: 1px solid var(--nexa-linha); }
+  .fase { display: flex; flex-direction: column; gap: 10px; }
+  .fase + .fase { border-left: 1px solid var(--nexa-linha); padding-left: 16px; }
+  .fase__nome { font-size: 13px; font-weight: 700; letter-spacing: .12em; text-transform: uppercase; color: var(--nexa-violeta); }
+  .fases__decisao { font-size: 15px; background: var(--nexa-menta-papel); border-radius: var(--raio-sm); padding: 14px; }
+  .caminho__fim { margin-top: 32px; color: var(--nexa-muted); }
+  @media (max-width: 1100px) { .caminho { grid-template-columns: 1fr; } }
+  @media (max-width: 700px) { .fases { grid-template-columns: 1fr; } .fase + .fase { border-left: 0; padding-left: 0; border-top: 1px solid var(--nexa-linha); padding-top: 16px; } }
 
-  #comecar, #por-dentro { scroll-margin-top: 80px; }
+  #start, #core, #update, #fase-1, #fase-2 { scroll-margin-top: 80px; }
+  .decisao { margin-top: 48px; padding: 24px; border-radius: var(--raio); background: var(--nexa-menta-papel); max-width: 72ch; }
+  .decisao p:last-child { margin-top: 8px; font-size: 18px; font-weight: 600; }
+  .upd { align-items: start; }
   .passos3 { list-style: none; padding: 0; margin: 48px 0 0; display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; }
   .passos3 li { border: 1px solid var(--nexa-linha); border-radius: var(--raio); padding: 24px; display: grid; gap: 8px; align-content: start; }
   .passos3__n { font-family: var(--font-titulo); font-weight: 600; font-size: 36px; line-height: 1; color: var(--nexa-violeta); }

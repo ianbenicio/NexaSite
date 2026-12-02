@@ -1,6 +1,6 @@
 ---
 /**
- * Começar (D-070): leitura curta + conversa de 20–30 min, sem custo; devolutiva paga, abatida em Organizar.
+ * Start (D-071): leitura curta + conversa de 30 min com quem decide, sem custo; devolutiva paga para escolas, abatida no Core; sem custo para redes.
  * Sem backend nem e-mail definidos (Doutrina 1.7): o formulário monta um e-mail quando SITE.contato.email existir;
  * até lá, mostra o aviso de canal em configuração. Trocar por Formspree/Netlify Forms quando houver domínio.
  */
@@ -16,7 +16,7 @@ const { contato } = SITE;
       <div class="stack">
         <p class="rotulo">Solicitar conversa</p>
         <h1>Comece por uma leitura curta, sem custo.</h1>
-        <p class="lead">Depois do seu contato, enviamos a leitura. Em seguida, uma conversa de 20 a 30 minutos. Entendemos o pedido nas suas palavras. Se fizer sentido seguir, o escopo sai por escrito. Se a resposta certa for “ainda não”, dizemos.</p>
+        <p class="lead">Depois do seu contato, enviamos a leitura. Em seguida, uma conversa de 30 minutos com quem decide. Entendemos o pedido nas suas palavras. Se fizer sentido seguir, o escopo sai por escrito. Se a resposta certa for “ainda não”, dizemos.</p>
         <ul class="canais">
           <li><Icone nome="dialogo" /><div><p class="rotulo">E-mail</p><p>{contato.email ? <a href={`mailto:${contato.email}`}>{contato.email}</a> : <span class="placeholder-texto">{contato.emailRotulo}</span>}</p></div></li>
           <li><Icone nome="conexao" /><div><p class="rotulo">WhatsApp</p><p>{contato.whatsapp ? <a href={`https://wa.me/${contato.whatsapp}`}>Abrir conversa</a> : <span class="placeholder-texto">{contato.whatsappRotulo}</span>}</p></div></li>
