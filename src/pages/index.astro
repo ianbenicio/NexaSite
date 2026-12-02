@@ -4,7 +4,13 @@ import Seta from "../components/Seta.astro";
 import Icone from "../components/Icone.astro";
 import FotoFaixa from "../components/FotoFaixa.astro";
 import Fechamento from "../components/Fechamento.astro";
-import { DADOS, EVIDENCIAS, FALAS, CNE } from "../data/site";
+import { DADOS, EVIDENCIAS, FALAS, CNE, PRODUTOS, REFERENCIAIS } from "../data/site";
+// Método: cada referência ligada ao produto em que é usada (só as liberadas, D-017).
+const metodo = [
+  { p: PRODUTOS.start, onde: "Escutar e entender antes de propor e validar o que será feito." },
+  { p: PRODUTOS.core, onde: "Ouvir quem faz, planejar e desenhar a rotina, formar a equipe e só então escolher a ferramenta." },
+  { p: PRODUTOS.update, onde: "Medir, entender e processar o que mudou na escola, acompanhando a evolução tecnológica." },
+].map((m) => ({ ...m, refs: REFERENCIAIS.filter((r) => r.produto === m.p.id) }));
 // Por que agora: três fatos que geram a necessidade, cada um provado só com números já verificados (D-007).
 const porDado = (v: string) => [...DADOS, ...EVIDENCIAS].find((d) => d.valor.replace(/\s/g, " ") === v)!;
 const fatos = [
@@ -167,6 +173,31 @@ const cenas = [
     </div>
   </section>
 
+  <!-- 5 · Método: referências por trás de cada produto -->
+  <section class="secao bg-branco" aria-labelledby="metodo-t">
+    <div class="wrap">
+      <div class="cabeca">
+        <p class="rotulo">Método</p>
+        <h2 id="metodo-t">A metodologia Nexa é fundamentada em estudos validados.</h2>
+        <p class="lead">A Nexa une conhecimento técnico e instrumentos próprios, construídos sobre autores reconhecidos na educação e na consultoria.</p>
+      </div>
+      <ol class="metodo">
+        {metodo.map((m) => (
+          <li class="metodo__col">
+            <p class="metodo__prod">{m.p.nome}</p>
+            <p class="metodo__onde">{m.onde}</p>
+            <ul class="metodo__refs">
+              {m.refs.map((r) => (
+                <li><p class="metodo__nome">{r.nome}</p><p class="legenda">{r.autor} · {r.uso}</p></li>
+              ))}
+            </ul>
+          </li>
+        ))}
+      </ol>
+      <a class="link-seta metodo__link" href="/servicos">Ver como cada produto funciona <Seta /></a>
+    </div>
+  </section>
+
   <Fechamento
     titulo="Comece por uma leitura curta, sem custo."
     texto="Depois dela, uma conversa de 30 minutos com quem decide. Entendemos o pedido nas suas palavras. Se fizer sentido seguir, o escopo sai por escrito. Se a resposta certa for “ainda não”, dizemos."
@@ -192,6 +223,16 @@ const cenas = [
   .caminho--escola { background: var(--nexa-menta-papel); border-color: var(--nexa-menta-suave); }
   .caminho :global(.icone) { width: 40px; height: 40px; color: var(--nexa-violeta); }
   .caminho .link-seta { margin-top: auto; padding-top: 8px; font-weight: 700; }
+
+  .metodo { list-style: none; padding: 0; margin: 48px 0 0; display: grid; grid-template-columns: 1fr 2fr 1fr; gap: 24px; }
+  .metodo__col { display: flex; flex-direction: column; gap: 12px; padding: clamp(24px, 3vw, 32px); border: 1px solid var(--nexa-linha); border-radius: var(--raio); background: var(--nexa-claro); }
+  .metodo__prod { font-family: var(--font-titulo); font-weight: 600; font-size: clamp(24px, 2.4vw, 30px); color: var(--nexa-violeta); }
+  .metodo__onde { color: var(--nexa-muted); }
+  .metodo__refs { list-style: none; padding: 0; margin: 8px 0 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(200px, 1fr)); gap: 12px; }
+  .metodo__refs li { background: var(--nexa-branco); border: 1px solid var(--nexa-linha); border-radius: var(--raio-sm); padding: 16px; }
+  .metodo__nome { font-family: var(--font-titulo); font-weight: 600; }
+  .metodo__link { margin-top: 32px; font-weight: 700; }
+  @media (max-width: 900px) { .metodo { grid-template-columns: 1fr; } }
 
   .cenas { list-style: none; padding: 0; margin: 56px 0 0; display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 420px), 1fr)); gap: 24px; }
   .cena { display: flex; flex-direction: column; gap: 14px; padding: clamp(24px, 3vw, 36px); border: 1px solid var(--nexa-linha); border-radius: var(--raio); background: var(--nexa-branco); }

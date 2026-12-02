@@ -18,9 +18,9 @@ const partes = [
 ];
 const { start, core, update } = PRODUTOS;
 const comecar = [
-  { t: "Leitura", d: "15 a 20 minutos de perguntas simples, respondidas antes da conversa.", custo: "Sem custo" },
-  { t: "Conversa", d: "30 minutos com quem decide pela escola ou pela rede, para ver juntos se faz sentido seguir.", custo: "Sem custo" },
-  { t: "Devolutiva", d: "Uma página, com uma rotina escolhida por você olhada passo a passo. Entregue em até 5 dias úteis e apresentada em 30 minutos.", custo: "Escolas particulares: paga, com o valor abatido se você seguir para o Core. Redes públicas: sem custo." },
+  { t: "Leitura", d: "Perguntas simples, respondidas antes da conversa." },
+  { t: "Conversa", d: "Com quem decide pela escola ou pela rede, para ver juntos se faz sentido seguir." },
+  { t: "Devolutiva", d: "Uma página, com uma rotina escolhida por você olhada passo a passo, apresentada numa conversa." },
 ];
 const perguntas = [
   "O que sua escola ou rede faz bem e não abriria mão?",
@@ -45,7 +45,7 @@ const guskey = [
   { n: "3", t: "Condições da instituição", d: "O que mudou na organização para sustentar a prática." },
 ];
 ---
-<Base titulo="Serviços" descricao="Start, Core e Update: um começo leve, um trabalho em duas fases com decisão no meio e um acompanhamento de 12 meses. Rotinas e pessoas primeiro, ferramenta depois.">
+<Base titulo="Serviços" descricao="Start, Core e Update: um começo leve, um trabalho em duas fases com decisão no meio e um acompanhamento com indicadores. Rotinas e pessoas primeiro, ferramenta depois.">
   <section class="hero bg-claro">
     <div class="wrap">
       <p class="rotulo">Serviços</p>
@@ -86,7 +86,6 @@ const guskey = [
           <p class="prod__sit">“{start.situacao}”</p>
           <p class="prod__oque">{start.oque}</p>
           <p class="prod__gera">{start.gera}</p>
-          <p class="prod__prazo">{start.prazo}</p>
           <a class="link-seta" href="#start">Como começar <Seta /></a>
         </li>
         <li class="prod prod--core">
@@ -98,7 +97,6 @@ const guskey = [
                 <p class="fase__nome">{f.nome}</p>
                 <p class="prod__sit">“{f.situacao}”</p>
                 <p class="prod__gera">{f.gera}</p>
-                <p class="prod__prazo">{f.prazo}</p>
               </div>
             ))}
           </div>
@@ -110,7 +108,6 @@ const guskey = [
           <p class="prod__sit">“{update.situacao}”</p>
           <p class="prod__oque">{update.oque}</p>
           <p class="prod__gera">{update.gera}</p>
-          <p class="prod__prazo">{update.prazo}</p>
           <a class="link-seta" href="#update">Saiba mais <Seta /></a>
         </li>
       </ol>
@@ -131,7 +128,6 @@ const guskey = [
             <span class="passos3__n tabular">{i + 1}</span>
             <h3>{c.t}</h3>
             <p>{c.d}</p>
-            <p class="passos3__custo">{c.custo}</p>
           </li>
         ))}
       </ol>
@@ -203,9 +199,15 @@ const guskey = [
     <div class="wrap grid-2 upd">
       <div class="cabeca">
         <p class="rotulo">Update</p>
-        <h2 id="update-t">Depois do Core, 12 meses para manter vivo o que mudou.</h2>
+        <h2 id="update-t">Mudança sem acompanhamento vira ruído.</h2>
+        <p class="lead">Depois do Core, acompanhamos a instituição com encontros mensais com os multiplicadores e um relatório a cada trimestre.</p>
       </div>
-      <p class="lead">Um encontro por mês com os multiplicadores, um relatório a cada trimestre e a revisão anual da política ou diretriz. A mesma régua das quatro partes mostra se a rotina continua de pé.</p>
+      <dl class="regras">
+        <div><dt>Atualizações</dt><dd>Quando mudam as regras sobre IA e dados (CNE, MEC, LGPD, ECA Digital), você fica sabendo o que muda na sua política ou diretriz.</dd></div>
+        <div><dt>Confirmação do que foi feito</dt><dd>A cada trimestre, conferimos se a rotina nova segue em uso e se o encontro de troca entre pares continua acontecendo.</dd></div>
+        <div><dt>Evolução</dt><dd>A mesma régua das quatro partes, com evidência, mostra o que avançou desde o começo. Uma vez por ano, a política ou diretriz é revista.</dd></div>
+        <div><dt>Indicadores de resultado</dt><dd>Uso real das ferramentas contratadas, a régua trimestre a trimestre e os três primeiros níveis de Guskey. O que não melhorou também entra no relatório.</dd></div>
+      </dl>
     </div>
   </section>
 
@@ -229,7 +231,7 @@ const guskey = [
       <div class="cabeca">
         <p class="rotulo">Medição</p>
         <h2 id="med-t">Medimos o que entregamos. Inclusive o que não melhorou.</h2>
-        <p class="lead">Todo serviço termina com evidência, medida entre 60 e 90 dias. Usamos os três primeiros níveis do modelo de Thomas Guskey e a mesma régua das quatro partes do começo ao fim, para comparar antes e depois. Não prometemos resultado de aprendizagem que não conseguimos medir.</p>
+        <p class="lead">Todo serviço termina com evidência. Usamos os três primeiros níveis do modelo de Thomas Guskey e a mesma régua das quatro partes do começo ao fim, para comparar antes e depois. Não prometemos resultado de aprendizagem que não conseguimos medir.</p>
       </div>
       <ol class="guskey">
         {guskey.map((g) => (
@@ -295,7 +297,7 @@ const guskey = [
   .prod__sit { font-family: var(--font-titulo); font-weight: 600; font-size: 18px; line-height: 1.3; }
   .prod__oque { font-weight: 600; }
   .prod__gera { color: var(--nexa-muted); }
-  .prod__prazo { font-size: 14px; font-weight: 700; margin-top: auto; }
+  .prod > .link-seta { margin-top: auto; padding-top: 16px; }
   .prod .link-seta { align-self: flex-start; }
   .prod--core { border: 2px solid var(--nexa-noite); }
   .fases { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; align-items: stretch; padding-top: 12px; border-top: 1px solid var(--nexa-linha); }
@@ -315,7 +317,6 @@ const guskey = [
   .passos3 li { border: 1px solid var(--nexa-linha); border-radius: var(--raio); padding: 24px; display: grid; gap: 8px; align-content: start; }
   .passos3__n { font-family: var(--font-titulo); font-weight: 600; font-size: 36px; line-height: 1; color: var(--nexa-violeta); }
   .passos3 p { color: var(--nexa-muted); }
-  .passos3 .passos3__custo { color: var(--nexa-noite); font-weight: 700; font-size: 14px; }
   @media (max-width: 860px) { .passos3 { grid-template-columns: 1fr; } }
   .comecar__mais { margin-top: 48px; align-items: start; }
   .lista { margin: 12px 0 0; padding-left: 20px; display: grid; gap: 10px; }

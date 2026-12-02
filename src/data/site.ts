@@ -73,7 +73,6 @@ export const PRODUTOS = {
   start: {
     id: "start", nome: "Start", situacao: "Queremos entender por onde começar.",
     oque: "Uma leitura curta, uma conversa e uma devolutiva sobre a sua escola ou a sua rede.",
-    prazo: "Devolutiva em até 5 dias úteis",
     gera: "Uma página com o que já funciona, uma rotina olhada passo a passo e por onde começar.",
   },
   core: {
@@ -81,13 +80,11 @@ export const PRODUTOS = {
     oque: "O trabalho principal, em duas fases, num só contrato.",
     fases: [
       {
-        id: "fase-1", nome: "Fase 1 · Organizar", situacao: "A IA já chegou e ainda não há combinado.",
-        prazo: "4 a 6 semanas nas escolas · 6 a 8 semanas nas redes",
+        id: "fase-1", nome: "Fase 1 · Organizar", situacao: "A IA já entrou na escola sem regra. Cada mês no improviso pesa mais.",
         gera: "Até 3 rotinas olhadas passo a passo, o mapa de pessoas, a política ou diretriz de IA nascida das rotinas e o registro das ferramentas em uso.",
       },
       {
-        id: "fase-2", nome: "Fase 2 · Implementar", situacao: "Temos o combinado e queremos que ele vire rotina.",
-        prazo: "10 a 16 semanas nas escolas · 4 a 6 meses nas redes",
+        id: "fase-2", nome: "Fase 2 · Implementar", situacao: "A política existe, mas a rotina segue igual. Documento que não vira rotina vai para a gaveta.",
         gera: "Rotina redesenhada com quem executa, equipe formada na rotina nova, multiplicadores, encontro de troca entre pares, ferramenta em uso e medição.",
       },
     ],
@@ -95,9 +92,8 @@ export const PRODUTOS = {
   },
   update: {
     id: "update", nome: "Update", situacao: "Já funciona e queremos manter.",
-    oque: "Acompanhamento depois do Core.",
-    prazo: "12 meses",
-    gera: "Encontro mensal com os multiplicadores, relatório trimestral e revisão anual da política ou diretriz.",
+    oque: "Acompanha a evolução com organização: o que deu certo, o que não funcionou e como crescer a partir disso.",
+    gera: "Alertas quando as regras mudam, confirmação do que segue em uso, evolução da rotina e indicadores de resultado a cada trimestre.",
   },
 } as const;
 
@@ -110,7 +106,7 @@ export const PASSOS = [
   { nome: "Entrega da política ou diretriz", texto: "Política de IA da escola com versão para famílias, ou diretriz da rede com plano de adequação de 12 meses. Junto, o desenho da Fase 2.", artefato: "Documento aprovado", fase: "fase-1", marco: 2 },
   { nome: "Redesenho da rotina", texto: "Com quem executa a rotina. Passa quando essa pessoa diz que consegue trabalhar assim na semana seguinte.", artefato: "Mapa da rotina", fase: "fase-2" },
   { nome: "Equipar", texto: "Usar o que já existe, contratar por curadoria ou construir. Opções comparadas com critérios abertos.", artefato: "Comparativo de ferramentas", fase: "fase-2" },
-  { nome: "Formar e medir", texto: "Formação na rotina nova, com multiplicadores da própria instituição e um encontro de troca entre pares fixo na agenda. Medição entre 60 e 90 dias, com o campo “o que não melhorou”.", artefato: "Relatório de evidência", fase: "fase-2", marco: 3 },
+  { nome: "Formar e medir", texto: "Formação na rotina nova, com multiplicadores da própria instituição e um encontro de troca entre pares fixo na agenda. Medição com o campo “o que não melhorou”.", artefato: "Relatório de evidência", fase: "fase-2", marco: 3 },
 ] as const;
 
 // Doutrina 1.3 · valores como regras.
@@ -155,11 +151,11 @@ export const WORKSHOPS = {
 
 // Método 3 · inventário de fachada: só referenciais com artefato interno podem ser citados.
 export const REFERENCIAIS = [
-  { nome: "Relação de ajuda", autor: "Edgar Schein", uso: "Conversa inicial" },
-  { nome: "Contratação compartilhada", autor: "Peter Block", uso: "Acordo de escopo" },
-  { nome: "Investigação Apreciativa", autor: "Cooperrider e Whitney", uso: "Escuta nas escolas" },
-  { nome: "Service Blueprint", autor: "Shostack; Stickdorn e outros", uso: "Mapa de processos" },
-  { nome: "TPACK", autor: "Mishra e Koehler", uso: "Avaliação de ferramenta" },
-  { nome: "Formação eficaz", autor: "Darling-Hammond", uso: "Desenho da formação" },
-  { nome: "Avaliação de formação", autor: "Thomas Guskey, níveis 1 a 3", uso: "Relatório de evidência" },
+  { nome: "Relação de ajuda", autor: "Edgar Schein", uso: "Conversa inicial", produto: "start" },
+  { nome: "Contratação compartilhada", autor: "Peter Block", uso: "Acordo de escopo", produto: "start" },
+  { nome: "Investigação Apreciativa", autor: "Cooperrider e Whitney", uso: "Escuta nas escolas", produto: "core" },
+  { nome: "Service Blueprint", autor: "Shostack; Stickdorn e outros", uso: "Mapa de processos", produto: "core" },
+  { nome: "TPACK", autor: "Mishra e Koehler", uso: "Avaliação de ferramenta", produto: "core" },
+  { nome: "Formação eficaz", autor: "Darling-Hammond", uso: "Desenho da formação", produto: "core" },
+  { nome: "Avaliação de formação", autor: "Thomas Guskey, níveis 1 a 3", uso: "Relatório de evidência", produto: "update" },
 ];
