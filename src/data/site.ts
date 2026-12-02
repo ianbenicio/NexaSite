@@ -151,11 +151,33 @@ export const WORKSHOPS = {
 
 // Método 3 · inventário de fachada: só referenciais com artefato interno podem ser citados.
 export const REFERENCIAIS = [
-  { nome: "Relação de ajuda", autor: "Edgar Schein", uso: "Conversa inicial", produto: "start" },
-  { nome: "Contratação compartilhada", autor: "Peter Block", uso: "Acordo de escopo", produto: "start" },
-  { nome: "Investigação Apreciativa", autor: "Cooperrider e Whitney", uso: "Escuta nas escolas", produto: "core" },
-  { nome: "Service Blueprint", autor: "Shostack; Stickdorn e outros", uso: "Mapa de processos", produto: "core" },
-  { nome: "TPACK", autor: "Mishra e Koehler", uso: "Avaliação de ferramenta", produto: "core" },
-  { nome: "Formação eficaz", autor: "Darling-Hammond", uso: "Desenho da formação", produto: "core" },
-  { nome: "Avaliação de formação", autor: "Thomas Guskey, níveis 1 a 3", uso: "Relatório de evidência", produto: "update" },
+  { nome: "Relação de ajuda", autor: "Edgar Schein", uso: "Start · conversa inicial" },
+  { nome: "Contratação compartilhada", autor: "Peter Block", uso: "Start e Core · decisões por escrito" },
+  { nome: "Investigação Apreciativa", autor: "Cooperrider e Whitney", uso: "Start e Core · escuta e devolutiva" },
+  { nome: "Service Blueprint", autor: "Shostack; Stickdorn e outros", uso: "Core · desenho das rotinas" },
+  { nome: "TPACK", autor: "Mishra e Koehler", uso: "Core e Update · escolha da ferramenta" },
+  { nome: "Formação eficaz", autor: "Darling-Hammond", uso: "Core e Update · formação da equipe" },
+  { nome: "Avaliação de formação", autor: "Thomas Guskey, níveis 1 a 3", uso: "Core e Update · medição" },
 ];
+
+// Guias de processo v1 (02/12/2026): onde cada referência é base de cada produto. Chave = nome em REFERENCIAIS.
+export const METODO_POR_PRODUTO = {
+  start: [
+    { ref: "Relação de ajuda", como: "Conversa sem solução pronta: a Nexa pergunta, o cliente decide." },
+    { ref: "Investigação Apreciativa", como: "Leitura, conversa e devolutiva começam pelo que já funciona." },
+    { ref: "Contratação compartilhada", como: "Decisão de seguir com quem decide, registrada por escrito." },
+  ],
+  core: [
+    { ref: "Investigação Apreciativa", como: "Escuta em camadas e rotinas olhadas a partir do que funciona." },
+    { ref: "Service Blueprint", como: "Rotina desenhada passo a passo com quem a executa." },
+    { ref: "Contratação compartilhada", como: "Prioridades e decisão entre as fases, por escrito." },
+    { ref: "TPACK", como: "Ferramenta comparada com a rotina e com quem vai usá-la." },
+    { ref: "Formação eficaz", como: "Formação na rotina real, entre pares e com acompanhamento." },
+    { ref: "Avaliação de formação", como: "Reação, aprendizagem da equipe e condições da instituição." },
+  ],
+  update: [
+    { ref: "Avaliação de formação", como: "Relatório trimestral com indicadores e o que não melhorou." },
+    { ref: "Formação eficaz", como: "Encontros mensais com os multiplicadores." },
+    { ref: "TPACK", como: "Ferramenta nova ou alterada passa pela mesma matriz." },
+  ],
+} as const;
