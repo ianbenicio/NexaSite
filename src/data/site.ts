@@ -119,13 +119,13 @@ export const VALORES = [
   { valor: "Integridade sem zona cinzenta", pratica: "Preço defensável em auditoria, planilha aberta no setor público, contrato dentro da nossa capacidade.", recusa: "Redigir o termo de referência de um processo que disputamos; qualquer prática cinzenta." },
 ];
 
-// Doutrina 1.4
-export const NAO_SOMOS = [
-  { titulo: "Vendedora de ferramenta", texto: "Não chegamos com plataforma pronta procurando onde encaixar. Chegamos pelo processo." },
-  { titulo: "Fábrica de software genérica", texto: "Construímos software quando ele nasce de um processo que redesenhamos com a instituição." },
-  { titulo: "Produtora de cursos avulsos", texto: "Formação solta, sem processo e sem acompanhamento, não muda a prática." },
-  { titulo: "Revendedora com comissão", texto: "A independência da curadoria é parte do que entregamos." },
-  { titulo: "Parceira de “sim” para tudo", texto: "Apontamos o que não deve ser feito, mesmo quando isso reduz o nosso contrato." },
+// Método e Processos Internos v1: regras de condução públicas (usadas em /servicos e /sobre).
+export const CONDUCAO = [
+  { t: "Nada é atribuído a quem falou", d: "O que um professor diz não é atribuído a ele na devolutiva. O que aparece vira padrão do sistema, nunca acusação de pessoa." },
+  { t: "Professor fala com uma pessoa só", d: "Duas pessoas da Nexa na sala inibem quem está na sala de aula, e é ali que está a informação que mais importa." },
+  { t: "Ao menos uma conversa presencial", d: "Sempre. O resto se adapta ao contexto e à logística da instituição." },
+  { t: "Registro em até 48 horas", d: "Registro feito de memória depois de uma semana não serve como evidência." },
+  { t: "Todo marco é uma entrega", d: "Nenhum contrato tem um único momento de apresentação no final. Cada marco tem começo e fim declarados." },
 ];
 
 // Portfólio v3 · Workshops. Todo workshop termina com convite para o Start (D-052, D-069, D-071).

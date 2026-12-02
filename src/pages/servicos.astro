@@ -8,7 +8,7 @@ import Base from "../layouts/Base.astro";
 import Seta from "../components/Seta.astro";
 import Icone from "../components/Icone.astro";
 import Fechamento from "../components/Fechamento.astro";
-import { PRODUTOS, PASSOS, REFERENCIAIS } from "../data/site";
+import { PRODUTOS, PASSOS, REFERENCIAIS, CONDUCAO } from "../data/site";
 
 const partes = [
   { t: "Rotinas", d: "Como o trabalho acontece hoje.", icone: "processos" as const },
@@ -32,13 +32,6 @@ const dentro = [
   { id: "fase-2", nome: "Fase 2 · Implementar", resumo: "Rotina redesenhada, equipe formada, ferramenta escolhida e medição." },
 ];
 
-const regras = [
-  { t: "Nada é atribuído a quem falou", d: "O que um professor diz não é atribuído a ele na devolutiva. O que aparece vira padrão do sistema, nunca acusação de pessoa." },
-  { t: "Professor fala com uma pessoa só", d: "Duas pessoas da Nexa na sala inibem quem está na sala de aula, e é ali que está a informação que mais importa." },
-  { t: "Ao menos uma conversa presencial", d: "Sempre. O resto se adapta ao contexto e à logística da instituição." },
-  { t: "Registro em até 48 horas", d: "Registro feito de memória depois de uma semana não serve como evidência." },
-  { t: "Todo marco é uma entrega", d: "Nenhum contrato tem um único momento de apresentação no final. Cada marco tem começo e fim declarados." },
-];
 const guskey = [
   { n: "1", t: "Reação", d: "Como os participantes receberam a formação." },
   { n: "2", t: "Aprendizagem da equipe", d: "O que a equipe passou a saber e a fazer." },
@@ -249,7 +242,7 @@ const guskey = [
         <h2 id="reg-t">Como nos comportamos dentro da instituição.</h2>
       </div>
       <dl class="regras">
-        {regras.map((r) => (<div><dt>{r.t}</dt><dd>{r.d}</dd></div>))}
+        {CONDUCAO.map((r) => (<div><dt>{r.t}</dt><dd>{r.d}</dd></div>))}
       </dl>
     </div>
   </section>

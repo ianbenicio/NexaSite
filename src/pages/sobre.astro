@@ -1,13 +1,29 @@
 ---
-/** Fonte: Doutrina MVP 1.1–1.4 e 3.5. Fotos e cargos dos sócios a confirmar (campos em colchetes). */
+/** Fonte: Doutrina MVP 1.1–1.3 e 3.5 (papéis dos sócios: proposta a confirmar com Marina); Método e Processos Internos v1 (condução); D-017 (referenciais liberados). */
 import Base from "../layouts/Base.astro";
 import Logo from "../components/Logo.astro";
 import Fechamento from "../components/Fechamento.astro";
-import { VALORES, NAO_SOMOS } from "../data/site";
+import Seta from "../components/Seta.astro";
+import { VALORES, CONDUCAO, REFERENCIAIS } from "../data/site";
 
 const socios = [
-  { nome: "Ian Viana Benício", papel: "Direção de Tecnologia", iniciais: "IB" },
-  { nome: "Marina Soares", papel: "Direção de Educação", iniciais: "MS" },
+  {
+    nome: "Marina Soares", papel: "Direção de Educação", iniciais: "MS",
+    texto: "Está na educação desde 2016 e conhece a escola por dentro, da sala de aula à secretaria. Foi professora, coordenadora de ensino dos anos iniciais na Secretaria Municipal de Lagoa de São Francisco por 5 anos, coordenadora pedagógica do ensino médio na rede estadual por 5 anos e formadora de professores e coordenadores da rede municipal por 5 anos. Na Nexa, conduz a leitura dos processos da escola, a escuta das equipes e a formação de educadores.",
+    formacao: "Graduada em Letras Espanhol (UESPI), pós-graduada em Psicopedagogia Escolar (Uninassau) e em Gestão Escolar na perspectiva da Educação Integral.",
+    frase: "Acredito na educação como meio transformador de vidas.",
+  },
+  {
+    nome: "Ian Viana Benício", papel: "Direção de Tecnologia", iniciais: "IB",
+    texto: "Une sala de aula e tecnologia há quase duas décadas. São 18 anos como docente e coordenador de cursos superiores e 12 anos em estúdios de games. Pesquisador e desenvolvedor de sistemas, criou uma plataforma de gestão para professores e coordenadores, e conhece de perto onde a rotina da escola trava. Na Nexa, conduz a tecnologia, o produto e a gestão.",
+    formacao: "Mestre em Design de Artefatos Digitais (UFPE), graduado em Processamento de Dados.",
+    frase: "Quero trazer qualidade e eficiência para a educação.",
+  },
+];
+const principios = [
+  { t: "Processos e pessoas antes da tecnologia", d: "A IA amplia o que a rotina já faz. Primeiro organizamos a rotina e formamos quem a executa. A ferramenta vem depois." },
+  { t: "Quatro partes, sempre nesta ordem", d: "Rotinas, pessoas, regras e ferramentas. Olhamos as quatro em todo trabalho, do começo ao fim." },
+  { t: "Usar, contratar, construir", d: "Primeiro o que a instituição já tem. Depois, opções comparadas sem comissão. Só então construir sob medida." },
 ];
 ---
 <Base titulo="Sobre" descricao="A Nexa Inteligência Educacional trabalha ao lado de redes públicas e escolas particulares. Propósito: fazer a tecnologia trabalhar para a educação, e não a educação para a tecnologia.">
@@ -29,7 +45,21 @@ const socios = [
     </div>
   </section>
 
-  <section class="secao bg-branco" aria-labelledby="val-t">
+  <section class="secao bg-branco" aria-labelledby="pri-t">
+    <div class="wrap">
+      <div class="cabeca">
+        <p class="rotulo">Princípios</p>
+        <h2 id="pri-t">O que orienta todo trabalho da Nexa.</h2>
+      </div>
+      <ol class="principios">
+        {principios.map((p, i) => (
+          <li><span class="principios__n tabular">{i + 1}</span><h3>{p.t}</h3><p>{p.d}</p></li>
+        ))}
+      </ol>
+    </div>
+  </section>
+
+  <section class="secao bg-claro" aria-labelledby="val-t">
     <div class="wrap">
       <div class="cabeca">
         <p class="rotulo">Valores</p>
@@ -47,15 +77,32 @@ const socios = [
     </div>
   </section>
 
-  <section class="secao bg-claro" aria-labelledby="nao-t">
+  <section class="secao bg-branco" aria-labelledby="como-t">
+    <div class="wrap grid-2">
+      <div class="cabeca">
+        <p class="rotulo">Forma de trabalhar</p>
+        <h2 id="como-t">Como nos comportamos dentro da instituição.</h2>
+        <p class="lead">Regras que valem em todo contrato, do Start ao Update.</p>
+      </div>
+      <dl class="regras">
+        {CONDUCAO.map((r) => (<div><dt>{r.t}</dt><dd>{r.d}</dd></div>))}
+      </dl>
+    </div>
+  </section>
+
+  <section class="secao bg-claro" aria-labelledby="ref-t">
     <div class="wrap">
       <div class="cabeca">
-        <p class="rotulo">O que não somos</p>
-        <h2 id="nao-t">Cinco coisas que a Nexa não faz.</h2>
+        <p class="rotulo">Nossas referências</p>
+        <h2 id="ref-t">A metodologia Nexa é fundamentada em estudos validados.</h2>
+        <p class="lead">A Nexa une conhecimento técnico e instrumentos próprios, construídos sobre autores reconhecidos na educação e na consultoria.</p>
       </div>
-      <ul class="grid-3 nao">
-        {NAO_SOMOS.map((n) => <li class="cartao"><h3>{n.titulo}</h3><p>{n.texto}</p></li>)}
+      <ul class="refs">
+        {REFERENCIAIS.map((r) => (
+          <li><p class="refs__nome">{r.nome}</p><p class="legenda">{r.autor}</p><p class="refs__uso">{r.uso}</p></li>
+        ))}
       </ul>
+      <a class="link-seta refs__link" href="/servicos">Ver onde cada referência entra nos produtos <Seta /></a>
     </div>
   </section>
 
@@ -69,7 +116,7 @@ const socios = [
         {socios.map((s) => (
           <li>
             <div class="socios__foto" aria-hidden="true">{s.iniciais}</div>
-            <div class="stack-sm"><h3>{s.nome}</h3><p>{s.papel}</p></div>
+            <div class="socios__txt"><h3>{s.nome}</h3><p class="socios__papel">{s.papel}</p><p>{s.texto}</p><p class="legenda">{s.formacao}</p><blockquote class="socios__frase">“{s.frase}”</blockquote></div>
           </li>
         ))}
       </ul>
@@ -92,11 +139,30 @@ const socios = [
   .pmv__t { font-family: var(--font-titulo); font-weight: 600; font-size: clamp(21px, 2.2vw, 28px); line-height: 1.35; }
   @media (max-width: 860px) { .pmv { grid-template-columns: 1fr; gap: 40px; } }
 
-  .nao { list-style: none; padding: 0; margin: 48px 0 0; }
-  .nao p { color: var(--nexa-muted); }
+  .principios { list-style: none; padding: 0; margin: 48px 0 0; display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 280px), 1fr)); gap: 24px; }
+  .principios li { border-top: 2px solid var(--nexa-noite); padding-top: 20px; }
+  .principios li > * + * { margin-top: 10px; }
+  .principios__n { font-family: var(--font-titulo); font-weight: 600; font-size: 32px; color: var(--nexa-violeta); }
+  .principios p { color: var(--nexa-muted); }
+
+  .regras { margin: 0; }
+  .regras div { padding: 20px 0; border-top: 1px solid var(--nexa-linha); }
+  .regras dt { font-family: var(--font-titulo); font-weight: 600; font-size: 19px; }
+  .regras dd { margin: 6px 0 0; color: var(--nexa-muted); }
+
+  .refs { list-style: none; padding: 0; margin: 48px 0 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(240px, 1fr)); gap: 16px; }
+  .refs li { background: var(--nexa-branco); border: 1px solid var(--nexa-linha); border-radius: var(--raio-sm); padding: 20px; }
+  .refs li > * + * { margin-top: 4px; }
+  .refs__nome { font-family: var(--font-titulo); font-weight: 600; }
+  .refs__uso { font-size: 13px; font-weight: 700; letter-spacing: .1em; text-transform: uppercase; color: var(--nexa-violeta); margin-top: 12px !important; }
+  .refs__link { display: inline-flex; margin-top: 32px; font-weight: 700; }
 
   .socios { list-style: none; padding: 0; margin: 48px 0 0; }
-  .socios li { display: flex; gap: 24px; align-items: center; }
+  .socios li { display: flex; gap: 24px; align-items: flex-start; }
+  .socios__papel { font-weight: 700; color: var(--nexa-violeta); }
+  .socios__txt > * + * { margin-top: 12px; }
+  .socios__frase { margin: 16px 0 0; padding-left: 16px; border-left: 3px solid var(--nexa-menta); font-family: var(--font-titulo); font-weight: 600; font-size: 18px; line-height: 1.4; }
+  @media (max-width: 560px) { .socios li { flex-direction: column; } .socios__foto { width: 88px; height: 88px; } }
   .socios__foto {
     width: 120px; height: 120px; border-radius: 50%; flex: none; display: grid; place-items: center;
     background: var(--nexa-linha); color: var(--nexa-muted); font-weight: 700; font-size: 13px; letter-spacing: .12em;
