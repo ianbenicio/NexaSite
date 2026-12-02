@@ -8,13 +8,13 @@ import { VALORES, CONDUCAO, REFERENCIAIS } from "../data/site";
 
 const socios = [
   {
-    nome: "Marina Soares", papel: "Direção de Educação", iniciais: "MS",
+    nome: "Marina Soares", papel: "Direção de Educação", iniciais: "MS", foto: "/socios/marina.webp",
     texto: "Está na educação desde 2016 e conhece a escola por dentro, da sala de aula à secretaria. Foi professora, coordenadora de ensino dos anos iniciais na Secretaria Municipal de Lagoa de São Francisco por 5 anos, coordenadora pedagógica do ensino médio na rede estadual por 5 anos e formadora de professores e coordenadores da rede municipal por 5 anos. Na Nexa, conduz a leitura dos processos da escola, a escuta das equipes e a formação de educadores.",
     formacao: "Graduada em Letras Espanhol (UESPI), pós-graduada em Psicopedagogia Escolar (Uninassau) e em Gestão Escolar na perspectiva da Educação Integral.",
     frase: "Acredito na educação como meio transformador de vidas.",
   },
   {
-    nome: "Ian Viana Benício", papel: "Direção de Tecnologia", iniciais: "IB",
+    nome: "Ian Viana Benício", papel: "Direção de Tecnologia", iniciais: "IB", foto: "/socios/ian.webp",
     texto: "Une sala de aula e tecnologia há quase duas décadas. São 18 anos como docente e coordenador de cursos superiores e 12 anos em estúdios de games. Pesquisador e desenvolvedor de sistemas, criou uma plataforma de gestão para professores e coordenadores, e conhece de perto onde a rotina da escola trava. Na Nexa, conduz a tecnologia, o produto e a gestão.",
     formacao: "Mestre em Design de Artefatos Digitais (UFPE), graduado em Processamento de Dados.",
     frase: "Quero trazer qualidade e eficiência para a educação.",
@@ -115,7 +115,7 @@ const principios = [
       <ul class="grid-2 socios">
         {socios.map((s) => (
           <li>
-            <div class="socios__foto" aria-hidden="true">{s.iniciais}</div>
+            <img class="socios__foto" src={s.foto} alt={`Foto de ${s.nome}`} width="480" height="600" loading="lazy" decoding="async" />
             <div class="socios__txt"><h3>{s.nome}</h3><p class="socios__papel">{s.papel}</p><p>{s.texto}</p><p class="legenda">{s.formacao}</p><blockquote class="socios__frase">“{s.frase}”</blockquote></div>
           </li>
         ))}
@@ -162,9 +162,9 @@ const principios = [
   .socios__papel { font-weight: 700; color: var(--nexa-violeta); }
   .socios__txt > * + * { margin-top: 12px; }
   .socios__frase { margin: 16px 0 0; padding-left: 16px; border-left: 3px solid var(--nexa-menta); font-family: var(--font-titulo); font-weight: 600; font-size: 18px; line-height: 1.4; }
-  @media (max-width: 560px) { .socios li { flex-direction: column; } .socios__foto { width: 88px; height: 88px; } }
+  @media (max-width: 560px) { .socios li { flex-direction: column; } .socios__foto { width: 128px; height: 160px; } }
   .socios__foto {
-    width: 120px; height: 120px; border-radius: 50%; flex: none; display: grid; place-items: center;
-    background: var(--nexa-linha); color: var(--nexa-muted); font-weight: 700; font-size: 13px; letter-spacing: .12em;
+    width: 160px; height: 200px; flex: none; display: block; object-fit: cover; object-position: center top;
+    border-radius: 12px; background: var(--nexa-linha);
   }
 </style>
