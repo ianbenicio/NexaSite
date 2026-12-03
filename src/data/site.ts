@@ -48,12 +48,19 @@ export const DADOS = [
 ];
 
 // Home · "Por que agora": evidências de que o uso cresce mais rápido que a orientação e a formação.
-// Só dado publicado, com fonte; nenhum número inventado (D-007).
+// Só dado publicado, com fonte; nenhum número inventado (D-007). Conferidos em 03/12/2026 (Story 1.5).
 export const EVIDENCIAS = [
-  { valor: "7 em 10", texto: "alunos do ensino médio que usam a internet recorrem à IA generativa em pesquisas escolares. Só 32% dizem ter recebido orientação da escola.", fonte: "TIC Educação 2024, Cetic.br", url: "https://www.cetic.br/pt/noticia/sete-em-cada-dez-alunos-do-ensino-medio-usam-ia-generativa-em-pesquisas-escolares-revela-tic-educacao/" },
+  { valor: "48%", texto: "dos estudantes brasileiros de 15 anos usam chatbots de IA para ajudar a aprender pelo menos uma vez por semana. Só 11% nunca ou quase nunca usam.", fonte: "OCDE, PISA 2025", url: "https://www.oecd.org/content/dam/oecd/en/publications/reports/2026/09/pisa-2025-results-volume-i-country-notes_88d1164e/brazil_6cc1576c/d65ba095-en.pdf" },
   { valor: "39%", texto: "dos professores brasileiros relatam alta necessidade de formação para usar IA no ensino.", fonte: "OCDE, TALIS 2024", url: "https://www.oecd.org/content/dam/oecd/en/publications/reports/2025/10/results-from-talis-2024-country-notes_eafd703e/brazil_a621eeaa/1e93d3b5-en.pdf" },
-  { valor: "Acima do esperado", texto: "Comparado aos outros países, o Brasil tem uso de IA pelos professores maior do que o nível de formação faria esperar.", fonte: "BID, Nota CIMA 37, com dados da TALIS 2024", url: "https://publications.iadb.org/publications/spanish/document/Nota-CIMA-37-Inteligencia-artificial-en-las-escuelas-evidencia-desde-TALIS-2024.pdf" },
+  { valor: "17% a menos", texto: "na nota de alunos do ensino médio que praticaram matemática com o ChatGPT liberado e depois fizeram a prova sem IA, comparados a quem nunca usou. Uma versão que dava dicas em vez de respostas evitou a maior parte da perda.", fonte: "Bastani et al., PNAS, 2025", url: "https://doi.org/10.1073/pnas.2422633122" },
 ];
+
+// Escolas particulares · "Adaptar não é comprar ferramenta." (McKinsey, conferido em 03/12/2026, Story 1.5).
+export const MCKINSEY_FLUXO = {
+  frase: "Na pesquisa global da McKinsey de 2026, quase três quartos das empresas que mais tiram resultado da IA redesenharam o processo de trabalho, em vez de encaixar a IA no antigo. Entre as demais, só um quarto.",
+  fonte: "McKinsey, The state of AI in 2026",
+  url: "https://www.mckinsey.com/capabilities/quantumblack/our-insights/the-state-of-ai",
+};
 
 // Doutrina 5.1 · uma mensagem, três falas.
 export const FALAS = {

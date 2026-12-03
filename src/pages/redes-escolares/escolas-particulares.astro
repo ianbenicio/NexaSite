@@ -10,7 +10,7 @@ import Base from "../../layouts/Base.astro";
 import Seta from "../../components/Seta.astro";
 import Icone from "../../components/Icone.astro";
 import Fechamento from "../../components/Fechamento.astro";
-import { FALAS, WORKSHOPS } from "../../data/site";
+import { FALAS, WORKSHOPS, MCKINSEY_FLUXO } from "../../data/site";
 import { SIMBOLO } from "../../data/brand";
 
 const n1 = [
@@ -106,7 +106,7 @@ const medidas = [
           </ul>
         </div>
       </div>
-      <p class="espera__nota"><strong>Adaptar não é comprar ferramenta.</strong> É organizar o processo, preparar a equipe e só então escolher a tecnologia. É por aí que a Nexa começa.</p>
+      <p class="espera__nota"><strong>Adaptar não é comprar ferramenta.</strong> É organizar o processo, preparar a equipe e só então escolher a tecnologia. É por aí que a Nexa começa. {MCKINSEY_FLUXO.frase} <span class="legenda">Fonte: <a href={MCKINSEY_FLUXO.url} target="_blank" rel="noopener">{MCKINSEY_FLUXO.fonte}<span class="sr-only"> (abre em nova aba)</span></a></span></p>
     </div>
   </section>
 
