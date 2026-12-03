@@ -9,14 +9,14 @@ import { DADOS, EVIDENCIAS, FALAS, CNE, PRODUTOS, REFERENCIAIS, METODO_POR_PRODU
 const metodo = [
   { p: PRODUTOS.start, onde: "Escutar e entender antes de propor e validar o que será feito." },
   { p: PRODUTOS.core, onde: "Ouvir quem faz, planejar e desenhar a rotina, formar a equipe e só então escolher a ferramenta." },
-  { p: PRODUTOS.update, onde: "Medir, entender e processar o que mudou na escola, acompanhando a evolução tecnológica." },
+  { p: PRODUTOS.update, onde: "Medir, entender e processar o que mudou na escola ou na rede, acompanhando a evolução tecnológica." },
 ].map((m) => ({ ...m, refs: METODO_POR_PRODUTO[m.p.id].map((x) => ({ ...REFERENCIAIS.find((r) => r.nome === x.ref)!, como: x.como })) }));
 // Por que agora: três fatos que geram a necessidade, cada um provado só com números já verificados (D-007).
 const porDado = (v: string) => [...DADOS, ...EVIDENCIAS].find((d) => d.valor.replace(/\s/g, " ") === v)!;
 const fatos = [
   {
     titulo: "O prazo já está correndo.",
-    texto: `As diretrizes aprovadas pelo CNE em ${CNE.data} trazem vedações que valem desde já e 12 meses de adequação. Ao fim do prazo, a instituição precisa mostrar o que fez.`,
+    texto: `A ${CNE.ato} está em vigor. As vedações já valem e o prazo de adequação está correndo. Ao fim dele, a instituição precisa mostrar o que fez.`,
     prazo: true,
     dados: [],
   },
@@ -45,7 +45,7 @@ const cenas = [
   {
     quem: "Rede pública",
     titulo: "O prazo das diretrizes começou a correr, e a rede não sabe por onde começar.",
-    texto: "A orientação chegou, o controle externo vai perguntar, e a equipe técnica já está no limite com o resto da agenda. Doze meses parecem muito até virarem seis.",
+    texto: "A orientação chegou, o controle externo vai perguntar, e a equipe técnica já está no limite com o resto da agenda. O prazo parece longo até ficar curto.",
     nexa: "Traduzimos as diretrizes para a realidade da rede e entregamos a diretriz municipal com um plano de adequação, responsáveis e marcos.",
   },
   {
@@ -151,9 +151,9 @@ const cenas = [
               <p>{f.texto}</p>
             </div>
             {f.prazo ? (
-              <div class="prazo" aria-label="12 meses de adequação">
+              <div class="prazo" aria-label="Diretrizes em vigor, adequação em curso">
                 <Seta modo="cor" class="prazo__seta" />
-                <p><span class="prazo__n tabular">12</span><span class="prazo__u">meses de adequação</span></p>
+                <p><span class="prazo__n">Agora</span><span class="prazo__u">vedações em vigor, adequação em curso</span><a class="legenda prazo__fonte" href={CNE.url} target="_blank" rel="noopener">Fonte: {CNE.ato}, arts. 41 e 46<span class="sr-only"> (abre em nova aba)</span></a></p>
               </div>
             ) : (
               <ul class="fato__dados">
@@ -178,7 +178,7 @@ const cenas = [
     <div class="wrap">
       <div class="cabeca">
         <p class="rotulo">Método</p>
-        <h2 id="metodo-t">A metodologia Nexa é fundamentada em estudos validados.</h2>
+        <h2 id="metodo-t">A metodologia Nexa é informada por pesquisas e adaptada a cada instituição.</h2>
         <p class="lead">A Nexa une conhecimento técnico e instrumentos próprios, construídos sobre autores reconhecidos na educação e na consultoria.</p>
       </div>
       <ol class="metodo">
@@ -263,6 +263,7 @@ const cenas = [
   .prazo { display: flex; align-items: center; gap: 16px; }
   .prazo p { display: flex; flex-direction: column; line-height: 1; }
   .prazo__n { font-family: var(--font-titulo); font-weight: 600; font-size: clamp(72px, 9vw, 112px); letter-spacing: -0.03em; }
+  .prazo__fonte { display: block; margin-top: 12px; }
   .prazo__u { font-weight: 700; letter-spacing: .14em; text-transform: uppercase; font-size: 13px; color: var(--nexa-menta); margin-top: 8px; }
   .prazo :global(.prazo__seta) { width: clamp(44px, 5vw, 60px); }
   .agora__fim { margin-top: 8px; padding-top: 32px; border-top: 1px solid rgb(204 213 229 / .25); font-family: var(--font-titulo); font-weight: 600; font-size: clamp(20px, 2.2vw, 26px); color: var(--nexa-branco); }

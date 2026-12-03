@@ -19,13 +19,16 @@ export const SITE = {
 };
 
 /**
- * Status regulatório (D-009). A Doutrina manda dizer "aprovadas pelo CNE" até a homologação ser confirmada.
- * Notícias de 11/2026 indicam homologação pelo MEC em 10/11/2026 — confirmar e, se for o caso, trocar aqui.
+ * Status regulatório (D-009). Conferido em 03/12/2026 no MEC Normas: Resolução CNE/CP nº 1, de 11/11/2026,
+ * publicada em 12/11/2026. Art. 41: vedações; art. 46: 12 meses contados da publicação para a adequação,
+ * sem prejuízo da aplicação imediata das vedações; art. 47: vigor na publicação. Prazo legal ≠ duração do serviço.
+ * Decisão do Ian (03/12/2026): o site não mostra data nem contagem de meses, para não precisar atualizar todo mês.
  */
 export const CNE = {
-  curto: "diretrizes aprovadas pelo CNE",
-  data: "1º/09/2026",
-  frase: "As diretrizes aprovadas pelo CNE em 1º/09/2026 trazem vedações imediatas e 12 meses de adequação.",
+  curto: "diretrizes do CNE",
+  ato: "Resolução CNE/CP nº 1/2026",
+  url: "https://mecnormas.mec.gov.br/pesquisa/detalhar/15979",
+  frase: "A Resolução CNE/CP nº 1/2026 já está em vigor: as vedações valem desde a publicação, e o prazo para adequar políticas, práticas e contratos já está correndo.",
 };
 
 export const NAV = [
@@ -36,26 +39,27 @@ export const NAV = [
   { href: "/sobre", rotulo: "Sobre" },
 ];
 
-// Doutrina 5.2 · números de adoção, sempre com a fonte.
+// Doutrina 5.2 · números de adoção, sempre com a fonte primária, a edição e a população (conferidos em 03/12/2026, Story 1.4).
+// Número de mercado mostra a necessidade; não prova resultado da Nexa.
 export const DADOS = [
-  { valor: "22%", texto: "das escolas têm diretriz de uso de IA.", fonte: "TIC Educação 2025", url: "https://cetic.br/media/pdf/analises/20260804094932_pt_br_tic_educacao_2025_coletiva_de_imprensa.pdf" },
-  { valor: "53%", texto: "dos gestores já usam IA.", fonte: "TIC Educação 2025", url: "https://cetic.br/media/pdf/analises/20260804094932_pt_br_tic_educacao_2025_coletiva_de_imprensa.pdf" },
-  { valor: "56%", texto: "dos professores já usam IA.", fonte: "TIC Educação 2025", url: "https://cetic.br/media/pdf/analises/20260804094932_pt_br_tic_educacao_2025_coletiva_de_imprensa.pdf" },
+  { valor: "22%", texto: "dos gestores escolares dizem que a escola tem guia de orientações sobre o uso de IA.", fonte: "TIC Educação 2025, Cetic.br", url: "https://cetic.br/media/pdf/analises/20260804094932_pt_br_tic_educacao_2025_coletiva_de_imprensa.pdf" },
+  { valor: "53%", texto: "dos gestores escolares já usam IA generativa em atividades de gestão.", fonte: "TIC Educação 2025, Cetic.br", url: "https://cetic.br/media/pdf/analises/20260804094932_pt_br_tic_educacao_2025_coletiva_de_imprensa.pdf" },
+  { valor: "56%", texto: "dos professores usaram IA no trabalho nos 12 meses anteriores à pesquisa.", fonte: "OCDE, TALIS 2024", url: "https://www.oecd.org/content/dam/oecd/en/publications/reports/2025/10/results-from-talis-2024-country-notes_eafd703e/brazil_a621eeaa/1e93d3b5-en.pdf" },
 ];
 
 // Home · "Por que agora": evidências de que o uso cresce mais rápido que a orientação e a formação.
 // Só dado publicado, com fonte; nenhum número inventado (D-007).
 export const EVIDENCIAS = [
-  { valor: "7 em 10", texto: "alunos do ensino médio usam IA generativa em pesquisas escolares, com orientação da escola ainda limitada.", fonte: "TIC Educação 2025, Cetic.br", url: "https://cetic.br/media/pdf/analises/20260804094932_pt_br_tic_educacao_2025_coletiva_de_imprensa.pdf" },
-  { valor: "39%", texto: "dos professores brasileiros dizem precisar de formação para usar IA no ensino.", fonte: "OCDE, TALIS 2024", url: "https://agenciabrasil.ebc.com.br/educacao/noticia/2025-10/professores-no-brasil-usam-mais-ia-que-media-dos-paises-da-ocde/" },
-  { valor: "Acima do esperado", texto: "No Brasil, o uso de IA pelos professores supera o nível de formação que eles receberam.", fonte: "BID, Nota CIMA 37, com dados da TALIS 2024", url: "https://publications.iadb.org/publications/spanish/document/Nota-CIMA-37-Inteligencia-artificial-en-las-escuelas-evidencia-desde-TALIS-2024.pdf" },
+  { valor: "7 em 10", texto: "alunos do ensino médio que usam a internet recorrem à IA generativa em pesquisas escolares. Só 32% dizem ter recebido orientação da escola.", fonte: "TIC Educação 2024, Cetic.br", url: "https://www.cetic.br/pt/noticia/sete-em-cada-dez-alunos-do-ensino-medio-usam-ia-generativa-em-pesquisas-escolares-revela-tic-educacao/" },
+  { valor: "39%", texto: "dos professores brasileiros relatam alta necessidade de formação para usar IA no ensino.", fonte: "OCDE, TALIS 2024", url: "https://www.oecd.org/content/dam/oecd/en/publications/reports/2025/10/results-from-talis-2024-country-notes_eafd703e/brazil_a621eeaa/1e93d3b5-en.pdf" },
+  { valor: "Acima do esperado", texto: "Comparado aos outros países, o Brasil tem uso de IA pelos professores maior do que o nível de formação faria esperar.", fonte: "BID, Nota CIMA 37, com dados da TALIS 2024", url: "https://publications.iadb.org/publications/spanish/document/Nota-CIMA-37-Inteligencia-artificial-en-las-escuelas-evidencia-desde-TALIS-2024.pdf" },
 ];
 
 // Doutrina 5.1 · uma mensagem, três falas.
 export const FALAS = {
   trinta:
-    "A IA já está na sua escola, ou na sua rede, e quase sempre sem regra. As diretrizes aprovadas pelo CNE dão 12 meses para organizar isso. A Nexa começa pelo processo, forma a equipe e só então implementa a ferramenta.",
-  b2g: "Em 12 meses, sua rede precisa ter governança de IA, letramento no currículo e formação docente. Entregamos a diretriz, o plano de adequação e a formação com relatório de evidência, com planilha aberta e prazo claro.",
+    "A IA já está na sua escola, ou na sua rede, e quase sempre sem regra. As diretrizes do CNE já estão em vigor, e o prazo para organizar isso é curto. A Nexa começa pelo processo, forma a equipe e só então implementa a ferramenta.",
+  b2g: "O prazo já corre: sua rede precisa ter governança de IA, letramento no currículo e formação docente. Entregamos a diretriz, o plano de adequação e a formação com relatório de evidência, com planilha aberta e prazo claro.",
   b2b: "Sua escola vai ter uma resposta clara sobre IA quando a família perguntar, e uma equipe que usa IA para devolver tempo ao professor, não para substituí-lo.",
 };
 
@@ -103,7 +107,7 @@ export const PASSOS = [
   { nome: "Cruzamento e leitura", texto: "Trabalho interno da Nexa: cruzamos o que cada camada disse. Toda prioridade precisa de apoio em pelo menos duas camadas.", artefato: "Matriz de prioridades", fase: "fase-1", interno: true },
   { nome: "Pessoas e ferramentas", texto: "Quem já experimenta, quem precisa de apoio e quem decide. E a lista do que já existe na instituição e de como é usado.", artefato: "Mapa de pessoas e registro das ferramentas em uso", fase: "fase-1" },
   { nome: "Devolutiva e pactuação", texto: "Apresentamos a leitura e a instituição escolhe as prioridades, por escrito.", artefato: "Ata de prioridades", fase: "fase-1", marco: 1 },
-  { nome: "Entrega da política ou diretriz", texto: "Política de IA da escola com versão para famílias, ou diretriz da rede com plano de adequação de 12 meses. Junto, o desenho da Fase 2.", artefato: "Documento aprovado", fase: "fase-1", marco: 2 },
+  { nome: "Entrega da política ou diretriz", texto: "Política de IA da escola com versão para famílias, ou diretriz da rede com plano de adequação até o prazo do CNE. Junto, o desenho da Fase 2.", artefato: "Documento aprovado", fase: "fase-1", marco: 2 },
   { nome: "Redesenho da rotina", texto: "Com quem executa a rotina. Passa quando essa pessoa diz que consegue trabalhar assim na semana seguinte.", artefato: "Mapa da rotina", fase: "fase-2" },
   { nome: "Equipar", texto: "Usar o que já existe, contratar por curadoria ou construir. Opções comparadas com critérios abertos.", artefato: "Comparativo de ferramentas", fase: "fase-2" },
   { nome: "Formar e medir", texto: "Formação na rotina nova, com multiplicadores da própria instituição e um encontro de troca entre pares fixo na agenda. Medição com o campo “o que não melhorou”.", artefato: "Relatório de evidência", fase: "fase-2", marco: 3 },
@@ -132,7 +136,7 @@ export const CONDUCAO = [
 export const WORKSHOPS = {
   redes: [
     { titulo: "Antes da IA, a rotina", publico: "Direção, coordenação e equipe técnica", sub: "A ordem das quatro partes e uma rotina olhada passo a passo, em grupo." },
-    { titulo: "Diretrizes do CNE sobre IA: o que a rede precisa ter em 12 meses", publico: "Secretário(a) e equipe técnica" },
+    { titulo: "Diretrizes do CNE sobre IA: o que a rede precisa ter dentro do prazo", publico: "Secretário(a) e equipe técnica" },
     { titulo: "A IA que já está na sua rede", publico: "Gestores escolares e coordenadores da rede", sub: "Mapeamento ao vivo do uso sem regra." },
     { titulo: "Avaliação e IA: o que o professor pode e não pode delegar", publico: "Coordenadores pedagógicos e professores" },
     { titulo: "O coordenador pedagógico como formador em IA", publico: "Coordenadores da rede" },

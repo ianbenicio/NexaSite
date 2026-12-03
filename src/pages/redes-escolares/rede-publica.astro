@@ -16,7 +16,7 @@ const n1 = [
   "Matriz regulatória aplicada à rede: o que é vedado, o que é obrigatório e o que é recomendado, com prazos.",
   "Diretriz municipal de IA: usos permitidos por etapa, vedações, papéis, governança, dados e revisão.",
   "Mapa de processos prioritários em três categorias: implementar agora, preparar antes, não usar IA.",
-  "Plano de adequação de 12 meses, com responsáveis e marcos.",
+  "Plano de adequação até o prazo do CNE, com responsáveis e marcos.",
   "Apresentação à equipe gestora e versão resumida para comunicar às escolas.",
 ];
 const n2 = [
@@ -37,7 +37,7 @@ const vedacoes = [
   "Correção ou atribuição de nota exclusivamente automatizada de redação e produção autoral.",
   "Punição acadêmica baseada só em detector de texto de IA.",
   "Pontuação social ou reconhecimento automatizado de emoções.",
-  "Acesso direto e não supervisionado de crianças da educação infantil e dos anos iniciais a ferramentas de IA.",
+  "Uso de dados educacionais de crianças e adolescentes para treinar modelos de IA de terceiros.",
 ];
 // Foco da rede pública: resultado que se explica. Recurso ligado a indicador (VAAR do Fundeb, ICMS Educacional)
 // aparece de forma sóbria. Cenas sem caso real nem número inventado (D-007). Aprendizagem entra como referência
@@ -66,7 +66,7 @@ const percurso = [
     quem: "Secretaria", icone: "governanca" as const,
     titulo: "Adequar a rede às diretrizes do CNE, com prazo e evidência.",
     texto: "Cabe ao secretário publicar a regra da rede, nomear responsáveis, organizar a formação e mostrar ao controle externo que a adequação está em curso.",
-    nexa: "Traduzimos as diretrizes em diretriz municipal, plano de 12 meses com marcos e um painel que mostra, escola por escola, o que já foi feito.",
+    nexa: "Traduzimos as diretrizes em diretriz municipal, plano de adequação com marcos e um painel que mostra, escola por escola, o que já foi feito.",
     medida: "Marcos do plano de adequação cumpridos no prazo.",
   },
   {
@@ -93,13 +93,13 @@ const percurso = [
 ];
 const referencias = ["Saeb e Ideb", "Indicador Criança Alfabetizada", "Avaliação estadual", "Avaliações próprias do município"];
 ---
-<Base titulo="Rede pública" descricao="Diretriz municipal de IA, plano de adequação de 12 meses e formação docente com relatório de impacto. Planilha de custos aberta.">
+<Base titulo="Rede pública" descricao="Diretriz municipal de IA, plano de adequação às diretrizes do CNE e formação docente com relatório de impacto. Planilha de custos aberta.">
   <section class="hero bg-claro">
     <div class="wrap hero__in">
      <div class="hero__txt">
       <nav class="migalha" aria-label="Você está em"><a href="/redes-escolares">Redes escolares</a><span aria-hidden="true">/</span><span aria-current="page">Rede pública</span><a class="migalha__outra" href="/redes-escolares/escolas-particulares">Ver escolas particulares</a></nav>
       <p class="rotulo">Para redes públicas · secretarias municipais de educação</p>
-      <h1>Em 12 meses, sua rede precisa ter governança de IA, letramento no currículo e formação docente.</h1>
+      <h1>O prazo já corre: sua rede precisa ter governança de IA, letramento no currículo e formação docente.</h1>
       <p class="lead">Entregamos a diretriz, o plano de adequação e a formação com relatório de evidência, com planilha aberta e prazo claro.</p>
       <div class="acoes">
         <a class="btn" href="/contato?perfil=rede">Solicitar conversa com a Nexa <Seta /></a>
@@ -111,15 +111,8 @@ const referencias = ["Saeb e Ideb", "Indicador Criança Alfabetizada", "Avaliaç
      </div>
 
       <aside class="p12" aria-labelledby="p12-t">
-        <p class="rotulo" id="p12-t">Cabe no prazo</p>
-        <p class="p12__tit">As duas fases do Core são desenhadas para caber no prazo de adequação.</p>
-        <div class="p12__barra" aria-hidden="true">
-          <span class="p12__seg p12__seg--n1" style="--de:0;--ate:2"></span>
-          <span class="p12__seg p12__seg--n2" style="--de:2;--ate:8"></span>
-          <span class="p12__marco" style="--em:2"></span>
-          <span class="p12__marco p12__marco--fim" style="--em:8"></span>
-        </div>
-        <div class="p12__escala" aria-hidden="true"><span>Mês 0</span><span>Mês 12</span></div>
+        <p class="rotulo" id="p12-t">O prazo guia o plano</p>
+        <p class="p12__tit">O cronograma das duas fases do Core parte do prazo de adequação da sua rede.</p>
         <dl class="p12__lista">
           <div><dt><span class="p12__cor p12__cor--n1"></span>Core · Fase 1 · Diretriz</dt><dd>diretriz aprovada</dd></div>
           <div><dt><span class="p12__cor p12__cor--n2"></span>Core · Fase 2 · Formação e implementação</dt><dd>rotina em uso e relatório</dd></div>
@@ -190,7 +183,7 @@ const referencias = ["Saeb e Ideb", "Indicador Criança Alfabetizada", "Avaliaç
       <div class="cartao">
         <p class="rotulo">Vedações que já valem</p>
         <ul class="lista-seta">{vedacoes.map((v) => <li>{v}</li>)}</ul>
-        <p class="legenda">Fonte: {CNE.curto}, {CNE.data}. Na Nexa, cada vedação é requisito de projeto.</p>
+        <p class="legenda">Fonte: <a href={CNE.url} target="_blank" rel="noopener">{CNE.ato}, art. 41<span class="sr-only"> (abre em nova aba)</span></a>. Na Nexa, cada vedação é requisito de projeto.</p>
       </div>
     </div>
   </section>
@@ -202,7 +195,7 @@ const referencias = ["Saeb e Ideb", "Indicador Criança Alfabetizada", "Avaliaç
         <div class="servico__cab">
           <span class="tag tag--linha">Core · Fase 1 · Organizar</span>
           <h2 id="n1-t">A diretriz municipal de IA</h2>
-          <p class="lead">A rede já usa IA sem regra, e agora tem prazo. Entregamos a diretriz municipal de uso de IA, adequada às diretrizes do CNE, ao Referencial do MEC, à LGPD e ao ECA Digital, com plano de adequação de 12 meses: um documento defensável diante do controle externo.</p>
+          <p class="lead">A rede já usa IA sem regra, e agora tem prazo. Entregamos a diretriz municipal de uso de IA, adequada às diretrizes do CNE, ao Referencial do MEC, à LGPD e ao ECA Digital, com plano de adequação até o prazo do CNE: um documento defensável diante do controle externo.</p>
           <p class="legenda">Nenhuma ferramenta é implementada na Fase 1. O mapa das rotinas indica onde ela fará sentido na Fase 2.</p>
         </div>
         <div>
@@ -294,12 +287,6 @@ const referencias = ["Saeb e Ideb", "Indicador Criança Alfabetizada", "Avaliaç
   .p12 { background: var(--nexa-branco); border: 1px solid var(--nexa-linha); border-radius: var(--raio); padding: clamp(24px, 3vw, 36px); }
   .p12 > * + * { margin-top: 16px; }
   .p12__tit { font-family: var(--font-titulo); font-weight: 600; font-size: 20px; line-height: 1.35; }
-  .p12__barra { position: relative; height: 14px; border-radius: 999px; background: var(--nexa-claro); border: 1px solid var(--nexa-linha); margin-top: 28px !important; }
-  .p12__seg { position: absolute; top: -1px; bottom: -1px; left: calc(var(--de) / 12 * 100%); width: calc((var(--ate) - var(--de)) / 12 * 100%); }
-  .p12__seg--n1 { background: var(--nexa-noite); border-radius: 999px 0 0 999px; }
-  .p12__seg--n2 { background: var(--nexa-violeta); }
-  .p12__marco { position: absolute; top: 50%; left: calc(var(--em) / 12 * 100%); width: 18px; height: 18px; margin: -9px 0 0 -9px; border-radius: 50%; background: var(--nexa-menta); border: 2px solid var(--nexa-noite); }
-  .p12__escala { display: flex; justify-content: space-between; font-size: 13px; color: var(--nexa-muted); margin-top: 10px !important; }
   .p12__lista { margin: 24px 0 0 !important; display: grid; gap: 10px; border-top: 1px solid var(--nexa-linha); padding-top: 20px; }
   .p12__lista div { display: flex; justify-content: space-between; gap: 16px; font-size: 15px; }
   .p12__lista dt { display: flex; align-items: center; gap: 10px; font-weight: 600; }
